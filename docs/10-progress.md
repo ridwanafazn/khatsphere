@@ -3,6 +3,10 @@
 **Snapshot:** 2026-11-28
 **Overall:** Milestone 0 complete · Milestone 1 in progress · 6 of 26 phases done · 0 in progress
 
+> **Session paused at 1.2.** Handover:
+> [`handover/2026-11-28-phase-1.2.md`](handover/2026-11-28-phase-1.2.md).
+> The next session starts with **1.3 Pilot labeling and agreement**.
+
 > Phase count is not effort. Milestone 1 (dataset) is the largest part of the
 > work and has only five phases.
 
@@ -131,8 +135,18 @@ Completed before starting phase 1.1:
 
 ## Current work
 
-**1.2 Image collection is done.** The next phase is **1.3 Pilot labeling and
-agreement** on a 140-image sample (20 per class).
+**Paused at 1.2.** The next phase is **1.3 Pilot labeling and agreement** on a
+140-image sample (20 per class). Planning is ready in
+[`plans/1.3-pilot-labeling.md`](plans/1.3-pilot-labeling.md).
+
+## Human actions for the maintainer
+
+| Action | When | Blocking? |
+| --- | --- | --- |
+| Spot-check 10–20 BYU Riq'ah pages | Before 1.3 | No |
+| Verify BYU license with the library | Before public release | No for local work; yes for publication |
+| Annotate the 140-image pilot twice (≥ 48h apart) | 1.3 | Yes, for 1.3 |
+| Optional: second annotator for 20% sample | 1.3 or later | No; inter-rater is deferred |
 
 ## Blockers
 
@@ -169,6 +183,7 @@ agreement** on a 140-image sample (20 per class).
 | 2026-11-28 | 7-class smoke test: 140 synthetic images, 0 errors, TFLite output `[1,7]` |
 | 2026-11-28 | Phase 1.2 done: 703 candidates; all 7 classes ≥ 100; Riq'ah 100 from BYU 1713 (ADR-017) |
 | 2026-11-28 | Riq'ah audit: 71 Commons candidates excluded as Naskh/modern contamination (ADR-016) |
+| 2026-11-28 | Paused at 1.2; handover + 1.3 plan + kappa script prepared |
 
 ## Update protocol
 

@@ -9,6 +9,7 @@ This folder holds **manifests**, not images.
 | `source-license-matrix.csv` | Working | One row per source; license and access audit (phase 1.1) |
 | `metadata.csv` | Header only | One row per image (phase 1.2+) |
 | `splits.csv` | Header only | Group-aware train/validation/test assignment (phase 1.4) |
+| `annotation/` | Headers only | Pilot labeling sheets for phase 1.3 |
 | `raw/<slug>/` | Gitignored | Downloaded images |
 | `processed/` | Gitignored | Resized/derived images, if any |
 

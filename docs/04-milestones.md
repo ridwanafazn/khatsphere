@@ -154,6 +154,11 @@ cross-validation.
 
 ## Current next action
 
+> **Pause point:** 1.2 is complete. Do not start 1.3 in this session; use
+> [`handover/2026-11-28-phase-1.2.md`](handover/2026-11-28-phase-1.2.md) and
+> [`plans/1.3-pilot-labeling.md`](plans/1.3-pilot-labeling.md) in the new
+> session.
+
 Start **1.3 Pilot labeling and agreement** with the 140-image sample. Riq'ah is
 now 100 (BYU 1713); verify the BYU license caveat before any public release.
 

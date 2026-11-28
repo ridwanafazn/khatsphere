@@ -23,6 +23,8 @@ methodology, milestones, roadmap, risks, decisions, and progress records.
 | [`11-glossary.md`](11-glossary.md) | Terms and definitions | A term is unclear |
 | [`plans/1.1-source-audit.md`](plans/1.1-source-audit.md) | Execution plan for the source/license audit | You are starting 1.1 |
 | [`plans/1.2-collection.md`](plans/1.2-collection.md) | Execution plan for image collection and candidate curation | You are starting 1.2 |
+| [`plans/1.3-pilot-labeling.md`](plans/1.3-pilot-labeling.md) | Execution plan for the 140-image pilot and agreement | You are starting 1.3 |
+| [`handover/2026-11-28-phase-1.2.md`](handover/2026-11-28-phase-1.2.md) | Session handover at the end of 1.2 | You are starting a new session |
 | [`templates/source-license-matrix.csv`](templates/source-license-matrix.csv) | Source audit matrix | You are auditing a source |
 | [`templates/metadata.csv`](templates/metadata.csv) | Per-image manifest | You are collecting images |
 | [`templates/annotation-sheet.csv`](templates/annotation-sheet.csv) | Labeling sheet | You are annotating a pilot |

@@ -7,7 +7,7 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-3.x-D00000?logo=keras&logoColor=white)](https://keras.io/)
 
-> **Status: Milestone 1 in progress — 1.2 complete: 703 candidates, all 7 classes ≥ 100; 1.3 is next.**
+> **Status: Paused at 1.2 — 703 candidates, all 7 classes ≥ 100. The next session starts with 1.3.**
 > The execution layer is **notebooks**; the planning layer is **docs**. There is
 > no API, no mobile app, and no trained model yet. Every metric in the notebook is
 > a placeholder until the dataset is collected.
@@ -65,6 +65,8 @@ layer.
 | [Glossary](docs/11-glossary.md) | Terms and definitions |
 | [Phase 1.1 plan](docs/plans/1.1-source-audit.md) | Source and license audit checklist |
 | [Phase 1.2 plan](docs/plans/1.2-collection.md) | Whole-artwork collection and candidate curation |
+| [Phase 1.3 plan](docs/plans/1.3-pilot-labeling.md) | 140-image pilot, agreement, curation |
+| [Handover 1.2](docs/handover/2026-11-28-phase-1.2.md) | Session handover and next-step guidance |
 | [Dataset skill](.opencode/skills/khatsphere-dataset/SKILL.md) | Agent workflow for dataset work |
 
 ## Open in Colab
