@@ -54,6 +54,19 @@ pip install tensorflow scikit-learn matplotlib pillow jupyter
 jupyter notebook notebooks/01_khatsphere_ml.ipynb
 ```
 
+## Smoke test output
+
+The exact outputs from the local synthetic-data run are in
+[`notebooks/01_khatsphere_ml.smoke-test.executed.ipynb`](notebooks/01_khatsphere_ml.smoke-test.executed.ipynb).
+
+That run used 120 synthetic images (6 classes × 20), 2 head epochs, and 1
+fine-tuning epoch. It completed without cell errors and produced `.keras`,
+`.h5`, `.tflite`, and `class_names.json`. **The metrics are not real**; the
+synthetic images are colour-coded, so the model can cheat.
+
+The cleaned notebook at the top of this README has no outputs and the full
+15 + 10 epoch schedule. Run that one with the real dataset.
+
 ## The six styles
 
 | # | Style | Arabic | Main visual cues |
