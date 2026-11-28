@@ -1,0 +1,69 @@
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# --- ML data & artifacts ---
+data/raw/
+data/processed/
+data/splits/
+models/
+checkpoints/
+logs/
+runs/
+wandb/
+.hf_cache/
+*.h5
+*.keras
+*.tflite
+*.onnx
+*.pt
+*.pth
+*.pkl
+
+# --- Environment & secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Flutter / Dart (app branch) ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+*.iml
+android/.gradle/
+ios/Pods/
+ios/.symlinks/
+
+# --- Node / web (future) ---
+node_modules/
+.next/
+out/
+
+# --- Local scratch ---
+tmp/
+scratch/
