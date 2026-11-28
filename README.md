@@ -12,6 +12,12 @@
 > no trained model yet. Every metric in the notebook is a placeholder until the
 > dataset is collected.
 
+> **Smoke test:** the notebook pipeline was executed locally with Python 3.12,
+> TensorFlow 2.21.0, Keras 3.15.1, and nbconvert 7.17.2 using a synthetic
+> 120-image dataset (2 + 1 epochs). It completed without cell errors and produced
+> `.keras`, `.h5`, `.tflite`, and `class_names.json`. The metrics from that run
+> are meaningless; real results require the actual dataset.
+
 ## What this repo is
 
 A clean research workspace for classifying Arabic calligraphy into six styles
