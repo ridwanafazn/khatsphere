@@ -19,20 +19,20 @@
 | R10 | Solo maintainer availability | 3 | 4 | 12 | Small phases; weekly review; buffer in schedule | Two weeks without progress |
 | R11 | Artifact drift (metrics/model mismatch) | 2 | 4 | 8 | Version artifacts; link metrics to the exact file; model card | Metrics differ from the model card |
 | R12 | Privacy/security in the future API | 2 | 4 | 8 | No image persistence; size limits; HTTPS; rate limiting | API handles user images |
-| R13 | Riq'ah or Diwani class has insufficient images | 3 | 4 | 12 | Manual review; add a source if < 100 viable; consider merging or deferring a class | Fewer than 50 viable images for a class |
+| R13 | Riq'ah, Diwani, or Maghribi class has insufficient images | 3 | 4 | 12 | Manual review; add a source if < 100 viable; consider merging or deferring a class | Fewer than 50 viable images for a class |
 
 ## Top five
 
 1. **R1 — dataset size** (20). The project cannot produce a credible model
    without enough per-class data.
-2. **R3 — label ambiguity** (16). The six styles overlap; the rubric is the
+2. **R3 — label ambiguity** (16). The seven styles overlap; the rubric is the
    control.
 3. **R2 — licensing** (15). A public dataset with unclear licenses is not
    publishable.
 4. **R4, R5, R6, R9, R10, R13** (12 each). Balance, domain shift, overfitting,
    scope creep, availability, and class coverage are the secondary cluster.
-   Riq'ah has 370 Commons category files; Diwani has only 27 category files and
-   is the more uncertain class.
+   Riq'ah has 370 Commons category files; Maghribi has 142; Diwani has only 27
+   category files and is the most uncertain class.
 
 ## Risk response rules
 

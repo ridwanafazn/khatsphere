@@ -1,6 +1,6 @@
 ---
 name: Khatsphere Dataset
-description: Audit sources, verify licenses, collect and label six khat styles, build metadata and group-aware splits, and validate the Khatsphere dataset before training.
+description: Audit sources, verify licenses, collect and label seven khat styles, build metadata and group-aware splits, and validate the Khatsphere dataset before training.
 ---
 
 # Khatsphere Dataset
@@ -59,7 +59,8 @@ manifests, deduplication, or splits for Khatsphere.
 ### C. Annotation (phase 1.3)
 
 1. Copy `docs/templates/annotation-sheet.csv`.
-2. Two annotators label a 120-image pilot independently.
+2. The same annotator labels a 140-image pilot twice, at least 48 hours apart,
+   blind to the first pass. Inter-rater agreement is deferred.
 3. Record confidence (`certain`, `probable`, `uncertain`) and visual cues.
 4. Compute Cohen's kappa. Target **κ ≥ 0.70**.
 5. If kappa is below target, refine the rubric and re-annotate.

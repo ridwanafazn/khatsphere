@@ -1,24 +1,24 @@
 # Khatsphere
 
-**Notebook-first research for six Arabic calligraphy styles.**
+**Notebook-first research for seven Arabic calligraphy styles.**
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ridwanafazn/khatsphere/blob/main/notebooks/01_khatsphere_ml.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-3.x-D00000?logo=keras&logoColor=white)](https://keras.io/)
 
-> **Status: Milestone 1 in progress — source audit first pass complete.**
+> **Status: Milestone 1 in progress — 1.1 source audit complete; 1.2 collection is next.**
 > The execution layer is **notebooks**; the planning layer is **docs**. There is
 > no API, no mobile app, and no trained model yet. Every metric in the notebook is
 > a placeholder until the dataset is collected.
 
-> **Plan:** 6 milestones · 26 phases · **4 done · 1 in progress**. See
+> **Plan:** 6 milestones · 26 phases · **5 done · 0 in progress**. See
 > [`docs/04-milestones.md`](docs/04-milestones.md) and
 > [`docs/10-progress.md`](docs/10-progress.md).
 
 > **Smoke test:** the notebook pipeline was executed locally with Python 3.12,
 > TensorFlow 2.21.0, Keras 3.15.1, and nbconvert 7.17.2 using a synthetic
-> 120-image dataset (2 + 1 epochs). It completed without cell errors and produced
+> 140-image dataset (2 + 1 epochs). It completed without cell errors and produced
 > `.keras`, `.h5`, `.tflite`, and `class_names.json`. The metrics from that run
 > are meaningless; real results require the actual dataset.
 
@@ -28,7 +28,7 @@
 
 ## What this repo is
 
-A clean research workspace for classifying Arabic calligraphy into six styles
+A clean research workspace for classifying Arabic calligraphy into seven styles
 with transfer learning. The entire workflow lives in one notebook:
 
 **[`notebooks/01_khatsphere_ml.ipynb`](notebooks/01_khatsphere_ml.ipynb)**
@@ -88,7 +88,7 @@ jupyter notebook notebooks/01_khatsphere_ml.ipynb
 The exact outputs from the local synthetic-data run are in
 [`notebooks/01_khatsphere_ml.smoke-test.executed.ipynb`](notebooks/01_khatsphere_ml.smoke-test.executed.ipynb).
 
-That run used 120 synthetic images (6 classes × 20), 2 head epochs, and 1
+That run used 140 synthetic images (7 classes × 20), 2 head epochs, and 1
 fine-tuning epoch. It completed without cell errors and produced `.keras`,
 `.h5`, `.tflite`, and `class_names.json`. **The metrics are not real**; the
 synthetic images are colour-coded, so the model can cheat.
@@ -103,7 +103,7 @@ The cleaned notebook at the top of this README has no outputs and the full
   the outputs without running anything locally.
 - After every real run, the executed snapshot is updated and linked here.
 
-## The six styles
+## The seven styles
 
 | # | Style | Arabic | Main visual cues |
 | --- | --- | --- | --- |
@@ -113,6 +113,11 @@ The cleaned notebook at the top of this README has no outputs and the full
 | 3 | Kufic | كوفي | Angular, geometric; strong horizontal rhythm. |
 | 4 | Riq'ah | رقعة | Compact, simplified everyday handwriting. |
 | 5 | Farisi (Nasta'liq) | فارسي | Persian-derived hanging baseline; vertically stacked. |
+| 6 | Maghribi | مغربي | North African/Andalusian; round, wide curves, open counters, distinctive regional letter forms. |
+
+> The seven-style list is a pragmatic, popular taxonomy. The classical "six pens"
+> are different (Thuluth, Naskh, Muhaqqaq, Rayhani, Tawqi', Riq'ah); Kufic,
+> Diwani, Farisi, and Maghribi are major styles outside that set.
 
 The class order is read from `train_ds.class_names` and saved to
 `class_names.json`. The API must use the same order when it is built.
@@ -127,6 +132,7 @@ data/raw/
   kufic/
   riqah/
   farisi/
+  maghribi/
 ```
 
 The dataset is **not** committed to Git. Keep it in Google Drive, a local folder,
@@ -140,7 +146,7 @@ image.
 
 **Audit first pass:** Met, Wikimedia, and Leiden are approved; LOC, Gallica, QDL,
 and Internet Archive are limited. Commons category counts are inconsistent;
-Riq'ah and Diwani need manual coverage review. See
+Riq'ah, Diwani, and Maghribi need manual coverage review. See
 [`docs/plans/1.1-source-audit.md`](docs/plans/1.1-source-audit.md).
 
 ## Outputs
@@ -182,7 +188,7 @@ This repository should not grow an API or an app. Its job is the experiment.
 ## Roadmap
 
 - [x] Notebook scaffold (dataset audit, training, evaluation, export)
-- [ ] Dataset v0.1 — 6 classes, license manifest, pilot annotation
+- [ ] Dataset v0.1 — 7 classes, license manifest, pilot annotation
 - [ ] Baseline and transfer-learning results
 - [ ] Final held-out evaluation
 - [ ] Publish model artifact
@@ -234,9 +240,9 @@ Isi notebook:
 5. Evaluasi — classification report dan confusion matrix
 6. Export — `.keras`, `.h5`, `.tflite`, dan `class_names.json`
 
-### Enam gaya
+### Tujuh gaya
 
-Naskh, Thuluth, Diwani, Kufic, Riq'ah, Farisi (Nasta'liq).
+Naskh, Thuluth, Diwani, Kufic, Riq'ah, Farisi (Nasta'liq), Maghribi.
 
 ### Struktur data
 
@@ -248,6 +254,7 @@ data/raw/
   kufic/
   riqah/
   farisi/
+  maghribi/
 ```
 
 Dataset tidak di-commit. Simpan di Google Drive, folder lokal, atau Hugging Face

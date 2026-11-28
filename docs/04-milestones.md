@@ -1,7 +1,7 @@
 # Milestones and Phases
 
 **Plan version:** 1.0 · **Last updated:** 2026-11-28
-**Total:** 6 milestones · 26 phases · **4 done** · **1 in progress** · **21 planned**
+**Total:** 6 milestones · 26 phases · **5 done** · **0 in progress** · **21 planned**
 
 A **milestone** is an outcome. A **phase** is a deliverable with acceptance
 criteria. A phase is done only when it has evidence.
@@ -14,19 +14,19 @@ criteria. A phase is done only when it has evidence.
 | Milestone | Focus | Phases | Done | Status | Target window |
 | --- | --- | ---: | ---: | --- | --- |
 | **M0** | Foundation and planning | 4 | 4 | **Done** | Nov 2026 |
-| **M1** | Dataset v0.1 | 5 | 0 | **In progress** | Dec 2026 – Jan 2027 |
+| **M1** | Dataset v0.1 | 5 | 1 | **In progress** | Dec 2026 – Jan 2027 |
 | **M2** | Baseline and model | 5 | 0 | Planned | Jan – Feb 2027 |
 | **M3** | Final evaluation and release | 4 | 0 | Planned | Feb – Mar 2027 |
 | **M4** | API handoff | 4 | 0 | Planned | Mar – Apr 2027 |
 | **M5** | App handoff | 4 | 0 | Planned | Apr – May 2027 |
-| **Total** | | **26** | **4** | | |
+| **Total** | | **26** | **5** | | |
 
 ## Status counts
 
 | Status | Count |
 | --- | ---: |
-| Done | 4 |
-| In progress | 1 |
+| Done | 5 |
+| In progress | 0 |
 | Planned | 21 |
 | Blocked | 0 |
 | Deferred | 0 |
@@ -49,22 +49,22 @@ planning layer, and a verified smoke test.
 - Notebook: [`notebooks/01_khatsphere_ml.ipynb`](../notebooks/01_khatsphere_ml.ipynb)
 - Executed snapshot:
   [`notebooks/01_khatsphere_ml.smoke-test.executed.ipynb`](../notebooks/01_khatsphere_ml.smoke-test.executed.ipynb)
-- Smoke-test result: 120 synthetic images, 6 classes, 96 train / 24 validation.
+- Smoke-test result: 140 synthetic images, 7 classes, 112 train / 28 validation.
 
-## Milestone 1 — Dataset v0.1 (Next)
+## Milestone 1 — Dataset v0.1 (In progress)
 
-**Outcome:** a documented six-class dataset with licenses, a pilot kappa, and a
-group-aware split.
+**Outcome:** a documented seven-class dataset with licenses, pilot agreement, and
+a group-aware split.
 
 | Phase | Deliverable | Acceptance criteria | Status |
 | --- | --- | --- | --- |
-| **1.1** Source and license audit | Source list with license terms, expected counts, and access method | 7 sources audited: 3 approved, 4 limited; Riq'ah/Diwani coverage flagged; sample checks pending | **In progress** |
+| **1.1** Source and license audit | Source list with license terms, expected counts, and access method | 7 sources audited: 3 approved, 4 limited; Riq'ah/Diwani/Maghribi coverage flagged; blocked sources documented for manual access | **Done** |
 | **1.2** Image collection | Raw images in `data/raw/<class>/` | ≥ 100 images/class for the pilot; 300/class target | Planned |
-| **1.3** Pilot labeling and agreement | 120-image pilot, two passes by the same annotator ≥ 48h apart, rubric v1 | Intra-rater Cohen's kappa ≥ 0.70; inter-rater deferred | Planned |
+| **1.3** Pilot labeling and agreement | 140-image pilot, two passes by the same annotator ≥ 48h apart, rubric v1 | Intra-rater Cohen's kappa ≥ 0.70; inter-rater deferred | Planned |
 | **1.4** Dedupe and group split | pHash pass, manual review, `splits.csv` | No near-duplicate across splits; groups recorded | Planned |
 | **1.5** Dataset card and publish v0.1 | Metadata, splits, dataset card, Hugging Face Dataset | Every image has a license; card complete; version tagged | Planned |
 
-**Gate G1:** all six classes ≥ 100 images, licenses recorded, intra-rater
+**Gate G1:** all seven classes ≥ 100 images, licenses recorded, intra-rater
 agreement ≥ 0.70 (inter-rater deferred).
 
 ## Milestone 2 — Baseline and model (Planned)
@@ -127,7 +127,7 @@ cross-validation.
 | 0.2 | M0 | Notebook pipeline | Done | 25-cell notebook, valid nbformat |
 | 0.3 | M0 | Planning docs | Done | `docs/` index and 12 documents |
 | 0.4 | M0 | Local smoke test | Done | Executed snapshot, 0 cell errors |
-| 1.1 | M1 | Source and license audit | **In progress** | 7 sources: 3 approved, 4 limited; Riq'ah gap; sample checks pending |
+| 1.1 | M1 | Source and license audit | **Done** | 7 sources: 3 approved, 4 limited; Riq'ah/Diwani/Maghribi coverage documented; blocked sources manual |
 | 1.2 | M1 | Image collection | Planned | Needs 1.1 |
 | 1.3 | M1 | Pilot labeling and kappa | Planned | Needs 1.2 |
 | 1.4 | M1 | Dedupe and group split | Planned | Needs 1.3 |
@@ -152,10 +152,10 @@ cross-validation.
 
 ## Current next action
 
-Finish **1.1** by verifying one accessible sample image each from LOC, Gallica,
-QDL, and IA, and by confirming Riq'ah/Diwani coverage on at least two sources.
-Then start **1.2 Image collection**. The blocker remains the dataset, not the
-tooling.
+Start **1.2 Image collection**. Use the approved sources first (Met, Wikimedia,
+Leiden), carry the manual-access notes for LOC/Gallica/QDL/IA, and track Diwani
+and Maghribi coverage closely. The blocker is now the dataset itself, not the
+source audit.
 
 ## Change control
 

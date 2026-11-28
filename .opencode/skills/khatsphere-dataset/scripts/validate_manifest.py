@@ -18,7 +18,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-STYLES = ("naskh", "thuluth", "diwani", "kufic", "riqah", "farisi")
+STYLES = ("naskh", "thuluth", "diwani", "kufic", "riqah", "farisi", "maghribi")
 REQUIRED_COLUMNS = (
     "file_name",
     "style",

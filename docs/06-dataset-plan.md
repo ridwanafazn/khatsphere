@@ -14,8 +14,9 @@
 | 3 | `kufic` | Kufic | كوفي | 100 | 300 |
 | 4 | `riqah` | Riq'ah | رقعة | 100 | 300 |
 | 5 | `farisi` | Farisi (Nasta'liq) | فارسي | 100 | 300 |
+| 6 | `maghribi` | Maghribi | مغربي | 100 | 300 |
 
-Pilot total: 600 images. Stable total: 1,800 images.
+Pilot total: 700 images. Stable total: 2,100 images.
 
 ## Sources
 
@@ -81,7 +82,7 @@ naskh_0001.jpg,naskh,https://example.org/item/123,Met Museum,Unknown,CC0,2026-12
 
 ## Annotation
 
-- Pilot: 120 images (20 per class).
+- Pilot: 140 images (20 per class × 7 classes).
 - v0.1 uses a **self double-pass**: the same annotator labels twice, at least
   48 hours apart, blind to the first pass.
 - Use the rubric in [`02-methodology.md`](02-methodology.md).
@@ -134,7 +135,7 @@ assignment.
 
 | Gate | Criterion |
 | --- | --- |
-| Counts | ≥ 100/class for pilot; 300/class target |
+| Counts | ≥ 100/class for pilot (700 total); 300/class target (2,100 total) |
 | Licenses | Every image has a source and license |
 | Labels | Intra-rater κ ≥ 0.70 on the pilot; inter-rater deferred |
 | Duplicates | No near-duplicate crosses splits |

@@ -22,7 +22,7 @@ model artifact. Cross-repo coordination is needed later.
 
 ## ADR-002 — Six khat styles, not artefact categories
 
-**Status:** Accepted (2026-11-28)
+**Status:** Superseded by ADR-013 (2026-11-28)
 
 **Context:** The 2024 README used naskah, mushaf, kontemporer, and dekorasi.
 Those categories mix document type, period, and function, and they overlap: a
@@ -159,7 +159,7 @@ permissions in v0.2.
 self double-pass is still useful for consistency, but it is not inter-rater
 agreement.
 
-**Decision:** The same annotator labels the 120-image pilot twice, at least 48
+**Decision:** The same annotator labels the 140-image pilot twice, at least 48
 hours apart, blind to the first pass. Report **intra-rater Cohen's kappa**. Add a
 second annotator for a 20% sample when available.
 
@@ -167,12 +167,33 @@ second annotator for a 20% sample when available.
 intra-rater only. A high kappa measures self-consistency, not agreement between
 people. Inter-rater validation remains an open limitation.
 
+## ADR-013 — Seven classes including Maghribi
+
+**Status:** Accepted (2026-11-28)
+
+**Context:** The initial build used six classes. The maintainer's working list and
+a popular Indonesian reference (PahamWeb, "Mengenal 7 Gaya Khat Kaligrafi Arab",
+2026, https://pahamweb.com/blog_read?slug=gaya-khat-kaligrafi-arab) include
+Maghribi as a seventh major style. Maghribi is a recognised North African/Andalusian script, not merely
+a variant of Kufic or Naskh. `Category:Maghrebi script` on Wikimedia Commons has
+142 files, enough for the pilot, though the 300/class stable target may need more
+sources.
+
+**Decision:** v0.1 classifies seven styles: Naskh, Thuluth, Diwani, Kufic,
+Riq'ah, Farisi, Maghribi. This supersedes ADR-002.
+
+**Consequences:** The notebook, docs, validator, and targets move to seven
+classes. Pilot: 700 images (100/class); stable: 2,100 (300/class). Maghribi
+coverage is a risk for the stable target. The popular seven-style list is a
+pragmatic taxonomy, not the classical six pens; the methodology must state that
+distinction.
+
 ## Decision log
 
 | ADR | Decision | Status | Date |
 | --- | --- | --- | --- |
 | 001 | Notebook-first research repo | Accepted | 2026-11-28 |
-| 002 | Six khat styles | Accepted | 2026-11-28 |
+| 002 | Six khat styles | Superseded by ADR-013 | 2026-11-28 |
 | 003 | Classification only, no R-CNN | Accepted | 2026-11-28 |
 | 004 | No horizontal flip | Accepted | 2026-11-28 |
 | 005 | Group split by artwork/source | Accepted | 2026-11-28 |
@@ -183,6 +204,7 @@ people. Inter-rater validation remains an open limitation.
 | 010 | Documentation layer allowed | Accepted | 2026-11-28 |
 | 011 | v0.1 uses historical manuscripts only | Accepted | 2026-11-28 |
 | 012 | Self double-pass is intra-rater agreement | Accepted | 2026-11-28 |
+| 013 | Seven classes including Maghribi | Accepted | 2026-11-28 |
 
 ## Related documents
 

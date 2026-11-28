@@ -9,7 +9,7 @@ criteria are authoritative in [`04-milestones.md`](04-milestones.md).
 | Window | Milestone | Key output | Gate |
 | --- | --- | --- | --- |
 | Nov 2026 | M0 — Foundation | Repo, notebook, docs, smoke test | — |
-| Dec 2026 – Jan 2027 | M1 — Dataset v0.1 | 6 classes, licenses, kappa, splits | G1 |
+| Dec 2026 – Jan 2027 | M1 — Dataset v0.1 | 7 classes, licenses, agreement, splits | G1 |
 | Jan – Feb 2027 | M2 — Baseline and model | CV metrics, artifact, model card | G2 |
 | Feb – Mar 2027 | M3 — Evaluation and release | Locked test metrics, release v1.0 | G3, G4 |
 | Mar – Apr 2027 | M4 — API handoff | Deployed inference API | G5 |

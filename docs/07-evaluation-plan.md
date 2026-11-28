@@ -69,6 +69,7 @@ Per-class:
   naskh    P 0.00  R 0.00  F1 0.00
   thuluth  P 0.00  R 0.00  F1 0.00
   ...
+  maghribi P 0.00  R 0.00  F1 0.00
 
 Confusion matrix: <link/image>
 Top errors: <3 examples>

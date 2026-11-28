@@ -9,6 +9,7 @@
 | **Kufic** | Angular, geometric script associated with early Quranic manuscripts |
 | **Riq'ah** | Compact, simplified everyday handwriting script |
 | **Farisi (Nasta'liq)** | Persian-derived hanging-baseline script |
+| **Maghribi** | North African/Andalusian script with round, wide curves and distinctive regional letter forms |
 | **Naskah** | Manuscript (document type), not a script style |
 | **Mushaf** | A complete Quran manuscript (document type), not a script style |
 | **Kontemporer** | Contemporary art (period/style), not a script style |

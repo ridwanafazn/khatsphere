@@ -10,6 +10,7 @@
 | 3 | `kufic` | Kufic | كوفي | Angular, geometric, straight horizontals, squared terminals, strong baseline |
 | 4 | `riqah` | Riq'ah | رقعة | Compact, simplified, small loops, fast everyday handwriting rhythm |
 | 5 | `farisi` | Farisi (Nasta'liq) | فارسي | Hanging baseline, vertically stacked forms, flowing Persian-derived curves |
+| 6 | `maghribi` | Maghribi | مغربي | Round, wide curves, open counters, distinctive North African/Andalusian letter forms |
 
 ## Rules
 
@@ -30,6 +31,7 @@
 | Riq'ah vs. Diwani | Riq'ah is small and simple; Diwani is dense and diagonal | Exclude |
 | Kufic vs. modern geometric | Kufic follows historical proportions and baseline | Exclude the modern logo |
 | Farisi vs. Thuluth | Farisi hangs from the baseline; Thuluth sweeps diagonally | Exclude |
+| Maghribi vs. Kufic/Naskh | Maghribi has round, wide curves and Maghribi letter conventions; Kufic is angular, Naskh is regular cursive | Exclude |
 | Decorated manuscript vs. style | Label the script, not the illumination | If the script is obscured, exclude |
 
 ## Confidence flags
@@ -58,4 +60,4 @@
 | 0.60–0.69 | Moderate; below the project target |
 | ≥ 0.70 | Acceptable for the project |
 
-The target is **κ ≥ 0.70** on the 120-image pilot.
+The target is **κ ≥ 0.70** on the 140-image pilot (20 per class × 7 classes).

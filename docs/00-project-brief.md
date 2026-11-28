@@ -7,7 +7,7 @@
 
 ## One-liner
 
-Khatsphere identifies six Arabic calligraphy styles from a single image using a
+Khatsphere identifies seven Arabic calligraphy styles from a single image using a
 documented, reproducible transfer-learning pipeline.
 
 ## Problem
@@ -28,7 +28,7 @@ rarely provide a quick way to check an unknown artwork.
 
 ## Goals
 
-1. Build a documented six-class dataset from public, license-compatible sources.
+1. Build a documented seven-class dataset from public, license-compatible sources.
 2. Train and evaluate a transfer-learning classifier with honest metrics.
 3. Publish a reproducible notebook and model artifact.
 4. Hand off serving to a separate API repository once the artifact exists.
@@ -49,7 +49,7 @@ rarely provide a quick way to check an unknown artwork.
 | Item | Decision |
 | --- | --- |
 | Task | Single-label image classification |
-| Classes | Naskh, Thuluth, Diwani, Kufic, Riq'ah, Farisi (Nasta'liq) |
+| Classes | Naskh, Thuluth, Diwani, Kufic, Riq'ah, Farisi (Nasta'liq), Maghribi |
 | Input | One clear photo of a calligraphy artwork or manuscript page |
 | Output | Predicted style, confidence, top-k alternatives |
 | Data | Public domain / CC sources with a per-image license manifest; historical manuscripts only in v0.1 |
@@ -92,7 +92,7 @@ rarely provide a quick way to check an unknown artwork.
 
 ## Elevator pitch
 
-Khatsphere is a small, honest computer-vision project: six calligraphy styles, a
+Khatsphere is a small, honest computer-vision project: seven calligraphy styles, a
 documented dataset, a transfer-learning baseline, and a notebook you can open and
 inspect. When the model is good enough, serving moves to its own repository. No
 fake metrics, no hidden data, no API code in the research repo.

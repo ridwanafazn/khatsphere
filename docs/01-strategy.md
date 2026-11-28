@@ -25,11 +25,11 @@ snapshots. API and app code do not live here.
 | Macro-F1 primary | Accuracy alone hides class imbalance |
 | Reproducibility | Fixed seeds, recorded versions, clean source notebook |
 | Honest reporting | No fabricated metrics, no placeholder results presented as real |
-| Small scope | One image, one label, six classes |
+| Small scope | One image, one label, seven classes |
 
 ## Research strategy
 
-- **RQ1:** How accurately can transfer learning classify six Arabic calligraphy
+- **RQ1:** How accurately can transfer learning classify seven Arabic calligraphy
   styles with a newly collected, modestly sized dataset?
 - **RQ2:** Which styles are most frequently confused, and which visual cues
   drive those errors?
@@ -113,7 +113,7 @@ artifact and `class_names.json` exist.
 
 | Gate | Question | If no |
 | --- | --- | --- |
-| G1 — Dataset readiness | Are all six classes ≥ 100 images with licenses and kappa ≥ 0.70? | Do not train the final model |
+| G1 — Dataset readiness | Are all seven classes ≥ 100 images with licenses and kappa ≥ 0.70? | Do not train the final model |
 | G2 — Model readiness | Is macro-F1 ≥ 0.78 on cross-validation? | Improve data/augmentation before release |
 | G3 — Evaluation readiness | Is the test set locked and evaluated once? | Do not publish metrics |
 | G4 — Artifact readiness | Are `.keras` + `class_names.json` published? | Do not start the API repo |

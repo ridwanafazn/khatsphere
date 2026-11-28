@@ -5,7 +5,7 @@
 
 ## Research questions
 
-- **RQ1** — How accurately can transfer learning classify six Arabic calligraphy
+- **RQ1** — How accurately can transfer learning classify seven Arabic calligraphy
   styles with a newly collected, modestly sized dataset?
 - **RQ2** — Which styles are most frequently confused, and which visual cues
   drive those errors?
@@ -34,6 +34,12 @@ Hypotheses are reported whether supported or not.
 | 3 | `kufic` | Kufic | كوفي | Angular, geometric; straight horizontals, squared terminals, strong baseline |
 | 4 | `riqah` | Riq'ah | رقعة | Compact, simplified everyday script; short strokes, small loops, fast rhythm |
 | 5 | `farisi` | Farisi (Nasta'liq) | فارسي | Persian-derived hanging baseline; vertically stacked forms, flowing curves |
+| 6 | `maghribi` | Maghribi | مغربي | North African/Andalusian script; round, wide curves, open counters, distinctive regional letter forms |
+
+> **Taxonomy note.** The classical "six pens" are Thuluth, Naskh, Muhaqqaq,
+> Rayhani, Tawqi', and Riq'ah. The seven-style list used here is a pragmatic,
+> popular taxonomy that also includes Kufic, Diwani, Farisi, and Maghribi. It is a
+> project taxonomy, not a canonical or exhaustive list.
 
 ### Labeling rules
 
@@ -76,7 +82,7 @@ calligraphic structure, and unclear license.
 
 ### Annotation
 
-- Pilot: 120 images (20 per class).
+- Pilot: 140 images (20 per class × 7 classes).
 - v0.1 uses a **self double-pass**: the same annotator labels the pilot twice,
   at least 48 hours apart, blind to the first pass.
 - Report **intra-rater Cohen's kappa**; target **κ ≥ 0.70**. This is not
