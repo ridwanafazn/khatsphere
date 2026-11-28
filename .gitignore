@@ -18,15 +18,15 @@ env/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-.ipynb_checkpoints/
-*.egg-info/
-build/
-dist/
 
-# --- ML data & artifacts ---
-data/raw/
-data/processed/
-data/splits/
+# --- Jupyter ---
+.ipynb_checkpoints/
+.jupyter/
+*.nbconvert.ipynb
+
+# --- Data & model artifacts ---
+/data/raw/
+/data/processed/
 /models/
 checkpoints/
 logs/
@@ -37,9 +37,8 @@ wandb/
 *.keras
 *.tflite
 *.onnx
-*.pt
-*.pth
 *.pkl
+*.joblib
 
 # --- Environment & secrets ---
 .env
@@ -47,22 +46,6 @@ wandb/
 !.env.example
 *.pem
 *.key
-
-# --- Flutter / Dart (app branch) ---
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-*.iml
-android/.gradle/
-ios/Pods/
-ios/.symlinks/
-
-# --- Node / web (future) ---
-node_modules/
-.next/
-out/
 
 # --- Local scratch ---
 tmp/
