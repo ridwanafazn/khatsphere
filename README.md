@@ -18,6 +18,10 @@
 > `.keras`, `.h5`, `.tflite`, and `class_names.json`. The metrics from that run
 > are meaningless; real results require the actual dataset.
 
+> **View outputs without running:** open
+> [`notebooks/01_khatsphere_ml.smoke-test.executed.ipynb`](notebooks/01_khatsphere_ml.smoke-test.executed.ipynb).
+> That file is a committed execution snapshot; the source notebook stays clean.
+
 ## What this repo is
 
 A clean research workspace for classifying Arabic calligraphy into six styles
@@ -66,6 +70,13 @@ synthetic images are colour-coded, so the model can cheat.
 
 The cleaned notebook at the top of this README has no outputs and the full
 15 + 10 epoch schedule. Run that one with the real dataset.
+
+### Notebook output convention
+
+- `01_khatsphere_ml.ipynb` — clean source, no outputs. This is the file to run.
+- `*.executed.ipynb` — committed execution snapshot. Open this on GitHub to see
+  the outputs without running anything locally.
+- After every real run, the executed snapshot is updated and linked here.
 
 ## The six styles
 
