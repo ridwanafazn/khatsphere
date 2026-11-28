@@ -1,0 +1,138 @@
+# Dataset Plan
+
+**Status:** planned · no data collected yet
+**Target version:** v0.1
+**Storage:** Hugging Face Datasets (future); local/Drive during collection
+
+## Classes and targets
+
+| ID | Slug | Name | Arabic | Pilot minimum | Stable target |
+| --- | --- | --- | --- | ---: | ---: |
+| 0 | `naskh` | Naskh | نسخ | 100 | 300 |
+| 1 | `thuluth` | Thuluth | ثلث | 100 | 300 |
+| 2 | `diwani` | Diwani | ديواني | 100 | 300 |
+| 3 | `kufic` | Kufic | كوفي | 100 | 300 |
+| 4 | `riqah` | Riq'ah | رقعة | 100 | 300 |
+| 5 | `farisi` | Farisi (Nasta'liq) | فارسي | 100 | 300 |
+
+Pilot total: 600 images. Stable total: 1,800 images.
+
+## Sources
+
+| Source | Expected license | Use |
+| --- | --- | --- |
+| Met Museum Open Access | Public domain / CC0 | Manuscripts, calligraphy objects |
+| Library of Congress | Public domain | Historical manuscripts |
+| Wikimedia Commons | PD / CC BY / CC BY-SA | Broad coverage; verify per file |
+| Internet Archive | Public domain / mixed | Scanned books and manuscripts |
+| Gallica BnF | Public domain / mixed | Islamic manuscripts |
+| Qatar Digital Library | Public domain / mixed | Arabic scientific manuscripts |
+| Leiden University Libraries | Public domain / mixed | Islamic manuscripts |
+| Modern artists | Permission required | Contemporary calligraphy |
+
+Prefer public domain and CC0. CC BY / CC BY-SA are allowed with attribution.
+Exclude anything with unclear terms.
+
+## Manifest
+
+`metadata.csv`:
+
+```csv
+file_name,style,source_url,source_name,author,license,date_accessed,notes
+naskh_0001.jpg,naskh,https://example.org/item/123,Met Museum,Unknown,CC0,2026-12-01,manuscript page
+```
+
+`license` is an SPDX identifier (`CC0-1.0`, `CC-BY-4.0`, `PDM-1.0`, ...),
+`permission`, or `unknown`. `unknown` images are excluded from publication.
+
+## Collection workflow
+
+1. Build the source list and record collection-level terms (phase 1.1).
+2. Download the highest available resolution.
+3. Strip personal EXIF metadata.
+4. Verify the image opens and the shortest side is ≥ 512 px.
+5. Assign a provisional class label and a confidence flag.
+6. Compute pHash; flag near-duplicates.
+7. Manual review of duplicates and ambiguous styles.
+8. Freeze the manifest and version.
+9. Publish to Hugging Face Datasets.
+
+## Inclusion / exclusion
+
+**Include**
+
+- One clear artwork or manuscript page.
+- Legible script occupying a meaningful part of the image.
+- Shortest side ≥ 512 px after cropping.
+- License compatible with research use and, where applicable, redistribution.
+
+**Exclude**
+
+- Blur, heavy crop, watermark, or UI overlays.
+- Multiple equally dominant styles.
+- Modern imitation without calligraphic structure.
+- Unclear license.
+- Near-duplicate of an existing image.
+
+## Annotation
+
+- Pilot: 120 images (20 per class), two annotators.
+- Annotators use the rubric in [`02-methodology.md`](02-methodology.md).
+- Compute Cohen's kappa. Target **κ ≥ 0.70**.
+- If κ < 0.70: refine the rubric, discuss disagreements, re-annotate.
+- Final labels: one annotator + 20% second review.
+- Unresolved images are excluded.
+
+## Deduplication
+
+- pHash for every image.
+- Flag pairs with Hamming distance ≤ 6.
+- Manual review.
+- Keep one copy per artwork; variants share a group ID.
+- No group crosses train/validation/test.
+
+## Splits
+
+| Split | Share | Rule |
+| --- | --- | --- |
+| Train | 70% | Stratified by class |
+| Validation | 15% | Stratified by class |
+| Test | 15% | Locked before training |
+
+`image_dataset_from_directory(validation_split=0.2)` is acceptable for the
+exploratory notebook. The final run must use `splits.csv` with group-aware
+assignment.
+
+## Storage
+
+- Raw/processed images: not committed to Git.
+- Local: `data/raw/<class>/`.
+- Colab: Google Drive or Hugging Face Datasets.
+- Published: Hugging Face Datasets (link TBD).
+- Manifests (`metadata.csv`, `splits.csv`) may be committed when frozen.
+
+## Quality gates
+
+| Gate | Criterion |
+| --- | --- |
+| Counts | ≥ 100/class for pilot; 300/class target |
+| Licenses | Every image has a source and license |
+| Labels | κ ≥ 0.70 on the pilot |
+| Duplicates | No near-duplicate crosses splits |
+| Balance | No class below 50% of the largest class in the pilot |
+| Documentation | Dataset card complete |
+
+## Open questions
+
+1. Which sources have enough per-style coverage for Farisi and Diwani?
+2. How many modern artworks can be licensed for redistribution?
+3. Should uncertain images be excluded or kept with a flag?
+4. Do we need a separate "unknown" rejection class? (Current scope: no.)
+5. What is the minimum viable test set for a stable per-class recall estimate?
+
+## Related documents
+
+- [Methodology](02-methodology.md)
+- [Evaluation plan](07-evaluation-plan.md)
+- [Milestones](04-milestones.md)
+- [Risk register](08-risk-register.md)

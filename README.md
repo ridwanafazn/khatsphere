@@ -7,10 +7,14 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-3.x-D00000?logo=keras&logoColor=white)](https://keras.io/)
 
-> **Status: Phase 1 — dataset and experiments.**
-> This repository contains **notebooks only**. There is no API, no mobile app, and
-> no trained model yet. Every metric in the notebook is a placeholder until the
-> dataset is collected.
+> **Status: Milestone 0 complete · Milestone 1 (dataset) next.**
+> The execution layer is **notebooks**; the planning layer is **docs**. There is
+> no API, no mobile app, and no trained model yet. Every metric in the notebook is
+> a placeholder until the dataset is collected.
+
+> **Plan:** 6 milestones · 26 phases · **4 done**. See
+> [`docs/04-milestones.md`](docs/04-milestones.md) and
+> [`docs/10-progress.md`](docs/10-progress.md).
 
 > **Smoke test:** the notebook pipeline was executed locally with Python 3.12,
 > TensorFlow 2.21.0, Keras 3.15.1, and nbconvert 7.17.2 using a synthetic
@@ -39,7 +43,26 @@ The notebook covers:
 6. Export — `.keras`, `.h5`, `.tflite`, and `class_names.json`
 
 When the notebook produces a model artifact, serving moves to a **new**
-repository. This repository stays notebook-only.
+repository. The execution layer stays notebook-only; `docs/` is the planning
+layer.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Docs index](docs/README.md) | Map of all planning documents |
+| [Project brief](docs/00-project-brief.md) | Problem, users, scope, success criteria |
+| [Strategy](docs/01-strategy.md) | Research, data, model, evaluation, delivery strategy |
+| [Methodology](docs/02-methodology.md) | Operational protocol for data and training |
+| [Architecture](docs/03-architecture.md) | Notebook-first architecture and future handoff |
+| [Milestones and phases](docs/04-milestones.md) | 6 milestones, 26 phases, progress table |
+| [Roadmap](docs/05-roadmap.md) | Timeline, dependencies, critical path |
+| [Dataset plan](docs/06-dataset-plan.md) | Classes, sources, licensing, annotation |
+| [Evaluation plan](docs/07-evaluation-plan.md) | Metrics, protocol, reporting |
+| [Risk register](docs/08-risk-register.md) | Risks, impact, mitigation |
+| [Decisions](docs/09-decisions.md) | ADR log |
+| [Progress](docs/10-progress.md) | Current status and evidence |
+| [Glossary](docs/11-glossary.md) | Terms and definitions |
 
 ## Open in Colab
 
