@@ -63,6 +63,8 @@ layer.
 | [Decisions](docs/09-decisions.md) | ADR log |
 | [Progress](docs/10-progress.md) | Current status and evidence |
 | [Glossary](docs/11-glossary.md) | Terms and definitions |
+| [Phase 1.1 plan](docs/plans/1.1-source-audit.md) | Source and license audit checklist |
+| [Dataset skill](.opencode/skills/khatsphere-dataset/SKILL.md) | Agent workflow for dataset work |
 
 ## Open in Colab
 

@@ -111,6 +111,17 @@ assignment.
 - Published: Hugging Face Datasets (link TBD).
 - Manifests (`metadata.csv`, `splits.csv`) may be committed when frozen.
 
+## Tools and templates
+
+| Tool | Path | Purpose |
+| --- | --- | --- |
+| Dataset skill | [`.opencode/skills/khatsphere-dataset/SKILL.md`](../.opencode/skills/khatsphere-dataset/SKILL.md) | Agent workflow for source audit, collection, labeling, splits |
+| Source matrix | [`templates/source-license-matrix.csv`](templates/source-license-matrix.csv) | One row per source with license and access details |
+| Metadata manifest | [`templates/metadata.csv`](templates/metadata.csv) | One row per image |
+| Annotation sheet | [`templates/annotation-sheet.csv`](templates/annotation-sheet.csv) | Two-annotator pilot |
+| Validator | [`.opencode/skills/khatsphere-dataset/scripts/validate_manifest.py`](../.opencode/skills/khatsphere-dataset/scripts/validate_manifest.py) | Checks files, metadata, licenses, and group splits |
+| Phase 1.1 plan | [`plans/1.1-source-audit.md`](plans/1.1-source-audit.md) | Execution checklist for the source audit |
+
 ## Quality gates
 
 | Gate | Criterion |

@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | 0.1 | Repository foundation | Public repo, MIT license, README, `.gitignore`, only `main` |
 | 0.2 | Notebook pipeline | 25-cell notebook, valid nbformat 4.5, all code cells compile |
-| 0.3 | Planning docs | `docs/` index + brief, strategy, methodology, architecture, milestones, roadmap, dataset/eval plans, risks, decisions, progress, glossary |
+| 0.3 | Planning docs | `docs/` index + brief, strategy, methodology, architecture, milestones, roadmap, dataset/eval plans, risks, decisions, progress, glossary, phase 1.1 plan, CSV templates, dataset skill |
 | 0.4 | Local smoke test | Executed snapshot, 15/15 code cells, 0 errors, artifacts, TFLite verified |
 
 ## Smoke test result
@@ -45,6 +45,35 @@ This is **not** a real result. The data is synthetic.
 
 Evidence:
 [`notebooks/01_khatsphere_ml.smoke-test.executed.ipynb`](../notebooks/01_khatsphere_ml.smoke-test.executed.ipynb)
+
+## Pre-1.1 setup
+
+Completed before starting phase 1.1:
+
+- Custom skill `.opencode/skills/khatsphere-dataset/SKILL.md`
+- License policy and labeling rubric references
+- Source/license matrix, metadata, and annotation CSV templates
+- Manifest validator (`validate_manifest.py`)
+- Phase 1.1 execution plan (`docs/plans/1.1-source-audit.md`)
+- Hugging Face CLI and `datasets` installed in the local notebook environment
+- HF CLI skill installed at `.opencode/skills/hf-cli/SKILL.md`
+- Working manifests created: `data/source-license-matrix.csv` (7 sources,
+  status `todo`), `data/metadata.csv`, `data/splits.csv`
+- Manifest validator tested with a passing fixture and a group-crossing error
+
+### Tooling status
+
+| Tool | Version / status |
+| --- | --- |
+| Python | 3.12.16 |
+| TensorFlow | 2.21.0 |
+| Keras | 3.15.1 |
+| huggingface_hub | 2.5.0 |
+| datasets | 5.2.0 |
+| HF CLI | 2.5.0 · **not authenticated** (`hf auth login` needed) |
+| Validator | Pass + error-path test complete |
+| Dataset skill | Installed and discovered |
+| HF CLI skill | Installed and discovered |
 
 ## Current work
 
@@ -72,6 +101,7 @@ No phase is in progress. The next phase is **1.1 Source and license audit**.
 | 2026-11-28 | Local smoke test; found and fixed the Keras 3 `include_preprocessing` issue |
 | 2026-11-28 | Committed executed smoke-test snapshot for output viewing |
 | 2026-11-28 | Added the `docs/` planning layer and milestone plan |
+| 2026-11-28 | Added dataset skill, license templates, manifest validator, and phase 1.1 plan |
 
 ## Update protocol
 

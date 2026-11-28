@@ -41,7 +41,7 @@ planning layer, and a verified smoke test.
 | --- | --- | --- | --- |
 | **0.1** Repository foundation | Public repo, MIT license, README, `.gitignore`, notebook-only structure | Repo is public; license detected as MIT; only `main` | **Done** |
 | **0.2** Notebook pipeline | 25-cell notebook: audit → split → train → fine-tune → evaluate → export | Notebook valid nbformat 4.5; all code cells compile | **Done** |
-| **0.3** Planning docs | `docs/` layer: brief, strategy, methodology, architecture, milestones, roadmap, dataset/eval plans, risks, decisions, progress, glossary | Every doc linked from `docs/README.md`; plan counts consistent | **Done** |
+| **0.3** Planning docs | `docs/` layer: brief, strategy, methodology, architecture, milestones, roadmap, dataset/eval plans, risks, decisions, progress, glossary, phase 1.1 plan, templates, dataset skill, HF CLI skill, validator | Every doc linked from `docs/README.md`; plan counts consistent; validator tested | **Done** |
 | **0.4** Local smoke test | Executed snapshot on synthetic data, 2 + 1 epochs | 15/15 code cells; 0 errors; `.keras`, `.h5`, `.tflite`, `class_names.json`; TFLite inference verified | **Done** |
 
 **Evidence**

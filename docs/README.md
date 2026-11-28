@@ -21,6 +21,20 @@ methodology, milestones, roadmap, risks, decisions, and progress records.
 | [`09-decisions.md`](09-decisions.md) | ADR log and decision history | You need to know why something is the way it is |
 | [`10-progress.md`](10-progress.md) | Current status, evidence, next actions | You need the latest update |
 | [`11-glossary.md`](11-glossary.md) | Terms and definitions | A term is unclear |
+| [`plans/1.1-source-audit.md`](plans/1.1-source-audit.md) | Execution plan for the source/license audit | You are starting 1.1 |
+| [`templates/source-license-matrix.csv`](templates/source-license-matrix.csv) | Source audit matrix | You are auditing a source |
+| [`templates/metadata.csv`](templates/metadata.csv) | Per-image manifest | You are collecting images |
+| [`templates/annotation-sheet.csv`](templates/annotation-sheet.csv) | Labeling sheet | You are annotating a pilot |
+
+## Tooling
+
+| Tool | Path | Purpose |
+| --- | --- | --- |
+| Dataset skill | [`.opencode/skills/khatsphere-dataset/SKILL.md`](../.opencode/skills/khatsphere-dataset/SKILL.md) | Source audit, collection, labeling, splits, validation |
+| Manifest validator | [`.opencode/skills/khatsphere-dataset/scripts/validate_manifest.py`](../.opencode/skills/khatsphere-dataset/scripts/validate_manifest.py) | Checks files, metadata, licenses, and group splits |
+| HF CLI skill | [`.opencode/skills/hf-cli/SKILL.md`](../.opencode/skills/hf-cli/SKILL.md) | Hugging Face Hub operations |
+| Data manifests | [`data/README.md`](../data/README.md) | Working source matrix, metadata, and splits |
+| Phase 1.1 plan | [`plans/1.1-source-audit.md`](plans/1.1-source-audit.md) | Execution checklist |
 
 ## Source of truth
 
