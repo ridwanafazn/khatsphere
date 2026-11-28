@@ -10,7 +10,8 @@
 - **RQ2** — Which styles are most frequently confused, and which visual cues
   drive those errors?
 - **RQ3** — Does the classifier generalise across sources (museum scans vs.
-  modern artworks)?
+  modern artworks)? *Deferred to v0.2; v0.1 uses historical manuscript sources
+  only.*
 
 ## Hypotheses
 
@@ -19,6 +20,7 @@
 - **H2:** The largest confusion will be between Naskh/Thuluth and
   Riq'ah/Diwani.
 - **H3:** Accuracy will drop on modern artworks compared with manuscript scans.
+  *Deferred to v0.2.*
 
 Hypotheses are reported whether supported or not.
 
@@ -51,7 +53,8 @@ Hypotheses are reported whether supported or not.
 Public domain / CC0 first: Met Museum Open Access, Library of Congress,
 Wikimedia Commons, Internet Archive. Open scholarly collections: Gallica BnF,
 Qatar Digital Library, Leiden University Libraries. CC BY / CC BY-SA allowed
-with attribution. Modern artworks only with permission.
+with attribution. Modern artworks are **excluded from v0.1**; the dataset uses
+historical manuscripts and calligraphy objects. Modern art is a v0.2 extension.
 
 ### Manifest
 
@@ -73,11 +76,15 @@ calligraphic structure, and unclear license.
 
 ### Annotation
 
-- Pilot: 120 images (20 per class), two annotators.
-- Cohen's kappa target: **κ ≥ 0.70**.
+- Pilot: 120 images (20 per class).
+- v0.1 uses a **self double-pass**: the same annotator labels the pilot twice,
+  at least 48 hours apart, blind to the first pass.
+- Report **intra-rater Cohen's kappa**; target **κ ≥ 0.70**. This is not
+  inter-rater agreement.
 - If κ < 0.70, refine the rubric and re-annotate.
-- Final labels: one annotator + 20% second review.
-- Unresolved disagreements are excluded.
+- Inter-rater kappa is deferred; add a second annotator for a 20% sample when
+  available.
+- Unresolved images are excluded.
 
 ### Deduplication
 
@@ -140,7 +147,8 @@ Full protocol: [`07-evaluation-plan.md`](07-evaluation-plan.md).
 
 - Small dataset; wide confidence intervals.
 - Label ambiguity between related styles.
-- Domain shift between manuscript scans and modern art.
+- Label agreement is intra-rater only; no independent second annotator in v0.1.
+- Domain shift between manuscript scans and modern art is deferred to v0.2.
 - Class imbalance.
 - The model may learn layout or illumination shortcuts.
 - The classifier is a learning aid, not an authority.

@@ -34,7 +34,7 @@ snapshots. API and app code do not live here.
 - **RQ2:** Which styles are most frequently confused, and which visual cues
   drive those errors?
 - **RQ3:** Does the classifier generalise across sources (museum scans vs. modern
-  artworks)?
+  artworks)? *Deferred to v0.2; v0.1 uses historical manuscript sources only.*
 
 Hypotheses are stated in [`02-methodology.md`](02-methodology.md). They are
 reported whether supported or not.
@@ -47,7 +47,10 @@ reported whether supported or not.
 - Deduplicate with perceptual hashing and manual review.
 - Split **by artwork/source**, not by individual image.
 - Target 300 images/class for the stable baseline; 100/class for the pilot.
-- Publish the dataset to Hugging Face Datasets; never commit images to Git.
+- v0.1 uses **historical manuscripts and calligraphy objects only**; modern art is
+  deferred to v0.2.
+- Publish the dataset to `ridwanafazn/khatsphere-dataset`; never commit images to
+  Git.
 
 Details: [`06-dataset-plan.md`](06-dataset-plan.md).
 
@@ -69,6 +72,8 @@ Details: [`06-dataset-plan.md`](06-dataset-plan.md).
   confusion matrix, top-2 accuracy.
 - Error analysis with visual inspection and Grad-CAM.
 - Report mean ± standard deviation across folds.
+- Label agreement is **intra-rater** in v0.1 (self double-pass); inter-rater
+  kappa is deferred.
 
 Details: [`07-evaluation-plan.md`](07-evaluation-plan.md).
 

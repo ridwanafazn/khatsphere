@@ -1,7 +1,7 @@
 # Progress
 
 **Snapshot:** 2026-11-28
-**Overall:** Milestone 0 complete · 4 of 26 phases done · Milestone 1 is next
+**Overall:** Milestone 0 complete · Milestone 1 in progress · 4 of 26 phases done · 1 in progress
 
 > Phase count is not effort. Milestone 1 (dataset) is the largest part of the
 > work and has only five phases.
@@ -11,7 +11,7 @@
 | Milestone | Phases | Done | Status |
 | --- | ---: | ---: | --- |
 | M0 — Foundation and planning | 4 | 4 | **Done** |
-| M1 — Dataset v0.1 | 5 | 0 | **Next** |
+| M1 — Dataset v0.1 | 5 | 0 | **In progress** |
 | M2 — Baseline and model | 5 | 0 | Planned |
 | M3 — Final evaluation and release | 4 | 0 | Planned |
 | M4 — API handoff | 4 | 0 | Planned |
@@ -26,6 +26,24 @@
 | 0.2 | Notebook pipeline | 25-cell notebook, valid nbformat 4.5, all code cells compile |
 | 0.3 | Planning docs | `docs/` index + brief, strategy, methodology, architecture, milestones, roadmap, dataset/eval plans, risks, decisions, progress, glossary, phase 1.1 plan, CSV templates, dataset skill |
 | 0.4 | Local smoke test | Executed snapshot, 15/15 code cells, 0 errors, artifacts, TFLite verified |
+
+## In progress
+
+| ID | Phase | Evidence |
+| --- | --- | --- |
+| 1.1 | Source and license audit | 7 sources audited: 3 approved (Met, Wikimedia, Leiden), 4 limited (LOC, Gallica, QDL, IA). Riq'ah coverage gap. Sample access checks pending. |
+
+### Source audit first pass
+
+| Source | Status | Main finding |
+| --- | --- | --- |
+| Met Museum Open Access | Approved | CC0; old search API retired (410), use v1.1; 121 "Islamic calligraphy" hits |
+| Wikimedia Commons | Approved | Per-file free license; file hits: Naskh 3,285, Kufic 1,626, Farisi 869, Thuluth 710, Diwani 222, **Riq'ah 2** |
+| Leiden University Libraries | Approved | CC-BY for non-copyrighted images; strong manuscript collection |
+| Library of Congress | Limited | Per-item rights; JSON API 403; 10 requests/min |
+| Gallica BnF | Limited | Mostly public domain; commercial reuse may require a fee; per-item check |
+| Qatar Digital Library | Limited | Mixed / Crown copyright; per-item check |
+| Internet Archive | Limited | Mixed; per-item rights |
 
 ## Smoke test result
 
@@ -57,8 +75,8 @@ Completed before starting phase 1.1:
 - Phase 1.1 execution plan (`docs/plans/1.1-source-audit.md`)
 - Hugging Face CLI and `datasets` installed in the local notebook environment
 - HF CLI skill installed at `.opencode/skills/hf-cli/SKILL.md`
-- Working manifests created: `data/source-license-matrix.csv` (7 sources,
-  status `todo`), `data/metadata.csv`, `data/splits.csv`
+- Working manifests created: `data/source-license-matrix.csv` (7 sources, first
+  pass filled: 3 approved, 4 limited), `data/metadata.csv`, `data/splits.csv`
 - Manifest validator tested with a passing fixture and a group-crossing error
 
 ### Tooling status
@@ -77,21 +95,27 @@ Completed before starting phase 1.1:
 
 ## Current work
 
-No phase is in progress. The next phase is **1.1 Source and license audit**.
+**1.1 Source and license audit** is in progress. License/access first pass is
+complete; sample image verification and Riq'ah/Diwani coverage review remain.
 
 ## Blockers
 
 | Blocker | Impact | Next step |
 | --- | --- | --- |
-| No real dataset | Cannot train or report real metrics | Start 1.1 and 1.2 |
+| No real dataset | Cannot train or report real metrics | Finish 1.1, then start 1.2 |
+| Riq'ah coverage | Only 2 Wikimedia file hits; class may be too small | Search manuscript collections; consider an extra source or defer/merge Riq'ah |
+| Diwani coverage | Only 222 Wikimedia file hits | Prioritise Diwani in museum searches |
+| Sample access unverified | LOC/Gallica/QDL/IA may block automated access | Verify one sample image per source |
 | License review | Cannot publish restricted images | Prefer PD/CC0; record per-image license |
-| Label rubric not piloted | Kappa unknown | Run the 120-image pilot in 1.3 |
+| Label agreement | Self double-pass is intra-rater, not inter-rater | Run two passes ≥ 48h apart; add a second annotator for 20% later |
+| Label rubric not piloted | Agreement unknown | Run the 120-image pilot in 1.3 |
 
 ## Next actions
 
-1. **1.1** Build the source list with license terms and expected counts.
-2. **1.2** Collect at least 100 images per class for the pilot.
-3. **1.3** Annotate 120 images with two annotators and compute kappa.
+1. **1.1** Verify one accessible sample image each from LOC, Gallica, QDL, and IA.
+2. **1.1** Confirm Riq'ah and Diwani coverage on at least two sources.
+3. **1.2** Collect at least 100 images per class for the pilot.
+4. **1.3** Annotate 120 images twice (≥ 48h apart) and compute intra-rater kappa.
 
 ## Changelog
 
@@ -102,6 +126,8 @@ No phase is in progress. The next phase is **1.1 Source and license audit**.
 | 2026-11-28 | Committed executed smoke-test snapshot for output viewing |
 | 2026-11-28 | Added the `docs/` planning layer and milestone plan |
 | 2026-11-28 | Added dataset skill, license templates, manifest validator, and phase 1.1 plan |
+| 2026-11-28 | Source audit first pass: 3 approved, 4 limited; Riq'ah coverage gap flagged |
+| 2026-11-28 | Locked v0.1 decisions: HF namespace, CSV annotation, international sources, modern art excluded, self double-pass (intra-rater) |
 
 ## Update protocol
 

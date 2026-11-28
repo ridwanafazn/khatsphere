@@ -136,6 +136,37 @@ code.
 **Consequences:** The plan is inspectable and versioned. Docs must be updated with
 the phase status.
 
+## ADR-011 — v0.1 uses historical manuscripts only
+
+**Status:** Accepted (2026-11-28)
+
+**Context:** Modern artworks are harder to license, and collecting them would
+slow the first dataset. RQ3 compares historical scans with modern art, but that
+comparison needs a stable historical baseline first.
+
+**Decision:** v0.1 uses historical manuscripts and calligraphy objects only.
+Modern art is deferred to v0.2.
+
+**Consequences:** Licensing is simpler and the baseline is cleaner. RQ3 and the
+domain-shift analysis are deferred. The roadmap must reserve time for modern-art
+permissions in v0.2.
+
+## ADR-012 — Self double-pass is intra-rater agreement
+
+**Status:** Accepted (2026-11-28)
+
+**Context:** No independent second annotator is available for the pilot. A
+self double-pass is still useful for consistency, but it is not inter-rater
+agreement.
+
+**Decision:** The same annotator labels the 120-image pilot twice, at least 48
+hours apart, blind to the first pass. Report **intra-rater Cohen's kappa**. Add a
+second annotator for a 20% sample when available.
+
+**Consequences:** The dataset card must state that label agreement is
+intra-rater only. A high kappa measures self-consistency, not agreement between
+people. Inter-rater validation remains an open limitation.
+
 ## Decision log
 
 | ADR | Decision | Status | Date |
@@ -150,6 +181,8 @@ the phase status.
 | 008 | No model binaries in Git | Accepted | 2026-11-28 |
 | 009 | Only `main`; separate API/app repos | Accepted | 2026-11-28 |
 | 010 | Documentation layer allowed | Accepted | 2026-11-28 |
+| 011 | v0.1 uses historical manuscripts only | Accepted | 2026-11-28 |
+| 012 | Self double-pass is intra-rater agreement | Accepted | 2026-11-28 |
 
 ## Related documents
 

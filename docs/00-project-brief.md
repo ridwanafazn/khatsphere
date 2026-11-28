@@ -52,7 +52,7 @@ rarely provide a quick way to check an unknown artwork.
 | Classes | Naskh, Thuluth, Diwani, Kufic, Riq'ah, Farisi (Nasta'liq) |
 | Input | One clear photo of a calligraphy artwork or manuscript page |
 | Output | Predicted style, confidence, top-k alternatives |
-| Data | Public domain / CC sources with a per-image license manifest |
+| Data | Public domain / CC sources with a per-image license manifest; historical manuscripts only in v0.1 |
 | Model | Transfer learning (EfficientNetB0 or MobileNetV3) |
 | Framework | TensorFlow / Keras |
 | Execution | Google Colab or local Jupyter |
@@ -64,7 +64,7 @@ rarely provide a quick way to check an unknown artwork.
 | Area | Criterion |
 | --- | --- |
 | Dataset | ≥ 100 images/class for the pilot; 300/class target for the stable baseline |
-| Label quality | Cohen's kappa ≥ 0.70 on the pilot |
+| Label quality | Intra-rater Cohen's kappa ≥ 0.70 on the pilot; inter-rater deferred |
 | Evaluation | Macro-F1 ≥ 0.78 on cross-validation; locked test set reported once |
 | Reproducibility | Clean source notebook, executed snapshot, fixed seed, recorded versions |
 | Artifact | `.keras` + `class_names.json` published; `.h5`/`.tflite` optional |
@@ -85,7 +85,7 @@ rarely provide a quick way to check an unknown artwork.
 1. `notebooks/01_khatsphere_ml.ipynb` — clean source notebook.
 2. `notebooks/*.executed.ipynb` — committed output snapshots.
 3. `docs/` — this planning layer.
-4. Dataset v0.1 on Hugging Face Datasets (future).
+4. Dataset v0.1 at `ridwanafazn/khatsphere-dataset` on Hugging Face Datasets (future).
 5. Model artifact on Hugging Face Hub or a GitHub Release (future).
 6. `khatsphere-api` repository (future).
 7. `khatsphere-app` repository (future).

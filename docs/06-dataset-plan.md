@@ -33,6 +33,11 @@ Pilot total: 600 images. Stable total: 1,800 images.
 Prefer public domain and CC0. CC BY / CC BY-SA are allowed with attribution.
 Exclude anything with unclear terms.
 
+**Audit result (1.1):** Met, Wikimedia, and Leiden are approved; LOC, Gallica,
+QDL, and Internet Archive are limited. See
+[`plans/1.1-source-audit.md`](plans/1.1-source-audit.md). Modern art is excluded
+from v0.1; the dataset uses historical manuscripts and calligraphy objects.
+
 ## Manifest
 
 `metadata.csv`:
@@ -76,11 +81,14 @@ naskh_0001.jpg,naskh,https://example.org/item/123,Met Museum,Unknown,CC0,2026-12
 
 ## Annotation
 
-- Pilot: 120 images (20 per class), two annotators.
-- Annotators use the rubric in [`02-methodology.md`](02-methodology.md).
-- Compute Cohen's kappa. Target **κ ≥ 0.70**.
-- If κ < 0.70: refine the rubric, discuss disagreements, re-annotate.
-- Final labels: one annotator + 20% second review.
+- Pilot: 120 images (20 per class).
+- v0.1 uses a **self double-pass**: the same annotator labels twice, at least
+  48 hours apart, blind to the first pass.
+- Use the rubric in [`02-methodology.md`](02-methodology.md).
+- Compute **intra-rater Cohen's kappa**. Target **κ ≥ 0.70**. This is not
+  inter-rater agreement.
+- If κ < 0.70: refine the rubric, re-annotate.
+- Inter-rater kappa is deferred; add a second annotator for a 20% sample later.
 - Unresolved images are excluded.
 
 ## Deduplication
@@ -108,7 +116,7 @@ assignment.
 - Raw/processed images: not committed to Git.
 - Local: `data/raw/<class>/`.
 - Colab: Google Drive or Hugging Face Datasets.
-- Published: Hugging Face Datasets (link TBD).
+- Published: `ridwanafazn/khatsphere-dataset` on Hugging Face Datasets.
 - Manifests (`metadata.csv`, `splits.csv`) may be committed when frozen.
 
 ## Tools and templates
@@ -128,7 +136,7 @@ assignment.
 | --- | --- |
 | Counts | ≥ 100/class for pilot; 300/class target |
 | Licenses | Every image has a source and license |
-| Labels | κ ≥ 0.70 on the pilot |
+| Labels | Intra-rater κ ≥ 0.70 on the pilot; inter-rater deferred |
 | Duplicates | No near-duplicate crosses splits |
 | Balance | No class below 50% of the largest class in the pilot |
 | Documentation | Dataset card complete |
@@ -136,7 +144,7 @@ assignment.
 ## Open questions
 
 1. Which sources have enough per-style coverage for Farisi and Diwani?
-2. How many modern artworks can be licensed for redistribution?
+2. Modern art is excluded from v0.1; revisit licensing in v0.2.
 3. Should uncertain images be excluded or kept with a flag?
 4. Do we need a separate "unknown" rejection class? (Current scope: no.)
 5. What is the minimum viable test set for a stable per-class recall estimate?

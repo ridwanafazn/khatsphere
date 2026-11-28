@@ -7,12 +7,12 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-3.x-D00000?logo=keras&logoColor=white)](https://keras.io/)
 
-> **Status: Milestone 0 complete · Milestone 1 (dataset) next.**
+> **Status: Milestone 1 in progress — source audit first pass complete.**
 > The execution layer is **notebooks**; the planning layer is **docs**. There is
 > no API, no mobile app, and no trained model yet. Every metric in the notebook is
 > a placeholder until the dataset is collected.
 
-> **Plan:** 6 milestones · 26 phases · **4 done**. See
+> **Plan:** 6 milestones · 26 phases · **4 done · 1 in progress**. See
 > [`docs/04-milestones.md`](docs/04-milestones.md) and
 > [`docs/10-progress.md`](docs/10-progress.md).
 
@@ -137,6 +137,10 @@ Planned sources: Wikimedia Commons, Met Museum Open Access, Library of Congress,
 Gallica BnF, Qatar Digital Library, Leiden University Libraries, and Internet
 Archive. Prefer public domain / CC0; record the license and source for every
 image.
+
+**Audit first pass:** Met, Wikimedia, and Leiden are approved; LOC, Gallica, QDL,
+and Internet Archive are limited. Riq'ah is the main coverage gap. See
+[`docs/plans/1.1-source-audit.md`](docs/plans/1.1-source-audit.md).
 
 ## Outputs
 

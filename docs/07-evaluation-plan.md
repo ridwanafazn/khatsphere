@@ -12,7 +12,7 @@
 | Accuracy | ≥ 0.80 | Intuitive summary |
 | Minimum per-class recall | ≥ 0.70 | No class is ignored |
 | Top-2 accuracy | ≥ 0.92 | Useful for a suggestion UI |
-| Cohen's kappa (labels) | ≥ 0.70 | Label quality gate |
+| Intra-rater Cohen's kappa | ≥ 0.70 | Self double-pass; inter-rater deferred |
 | Calibration error | Report only | Confidence should be interpretable |
 
 Targets are provisional until the dataset exists. Report confidence intervals,
@@ -49,7 +49,8 @@ The baseline uses the same folds as the model.
   Riq'ah/Diwani).
 - Grad-CAM: does the model attend to script geometry or to borders,
   illumination, or background?
-- Slice by source (museum scan vs. modern artwork) if metadata allows.
+- Slice by manuscript collection/source; modern-art domain shift is deferred to
+  v0.2.
 
 ## Reporting template
 
@@ -102,8 +103,9 @@ A model result is publishable only when:
 2. The test set is locked and evaluated once.
 3. Macro-F1 and per-class metrics are reported with a confusion matrix.
 4. The exact artifact and `class_names.json` are published.
-5. Limitations are stated.
-6. The run is reproducible from a clean clone.
+5. Label agreement is reported as intra-rater; inter-rater is deferred.
+6. Limitations are stated.
+7. The run is reproducible from a clean clone.
 
 ## Related documents
 

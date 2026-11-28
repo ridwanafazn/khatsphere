@@ -1,7 +1,7 @@
 # Milestones and Phases
 
 **Plan version:** 1.0 · **Last updated:** 2026-11-28
-**Total:** 6 milestones · 26 phases · **4 done** · **22 planned**
+**Total:** 6 milestones · 26 phases · **4 done** · **1 in progress** · **21 planned**
 
 A **milestone** is an outcome. A **phase** is a deliverable with acceptance
 criteria. A phase is done only when it has evidence.
@@ -14,7 +14,7 @@ criteria. A phase is done only when it has evidence.
 | Milestone | Focus | Phases | Done | Status | Target window |
 | --- | --- | ---: | ---: | --- | --- |
 | **M0** | Foundation and planning | 4 | 4 | **Done** | Nov 2026 |
-| **M1** | Dataset v0.1 | 5 | 0 | **Next** | Dec 2026 – Jan 2027 |
+| **M1** | Dataset v0.1 | 5 | 0 | **In progress** | Dec 2026 – Jan 2027 |
 | **M2** | Baseline and model | 5 | 0 | Planned | Jan – Feb 2027 |
 | **M3** | Final evaluation and release | 4 | 0 | Planned | Feb – Mar 2027 |
 | **M4** | API handoff | 4 | 0 | Planned | Mar – Apr 2027 |
@@ -26,8 +26,8 @@ criteria. A phase is done only when it has evidence.
 | Status | Count |
 | --- | ---: |
 | Done | 4 |
-| In progress | 0 |
-| Planned | 22 |
+| In progress | 1 |
+| Planned | 21 |
 | Blocked | 0 |
 | Deferred | 0 |
 | **Total** | **26** |
@@ -58,13 +58,14 @@ group-aware split.
 
 | Phase | Deliverable | Acceptance criteria | Status |
 | --- | --- | --- | --- |
-| **1.1** Source and license audit | Source list with license terms, expected counts, and access method | Every source has a license note; at least 3 viable sources per class | Planned |
+| **1.1** Source and license audit | Source list with license terms, expected counts, and access method | 7 sources audited: 3 approved, 4 limited; Riq'ah coverage flagged; sample checks pending | **In progress** |
 | **1.2** Image collection | Raw images in `data/raw/<class>/` | ≥ 100 images/class for the pilot; 300/class target | Planned |
-| **1.3** Pilot labeling and kappa | 120-image pilot, two annotators, rubric v1 | Cohen's kappa ≥ 0.70; disagreements documented | Planned |
+| **1.3** Pilot labeling and agreement | 120-image pilot, two passes by the same annotator ≥ 48h apart, rubric v1 | Intra-rater Cohen's kappa ≥ 0.70; inter-rater deferred | Planned |
 | **1.4** Dedupe and group split | pHash pass, manual review, `splits.csv` | No near-duplicate across splits; groups recorded | Planned |
 | **1.5** Dataset card and publish v0.1 | Metadata, splits, dataset card, Hugging Face Dataset | Every image has a license; card complete; version tagged | Planned |
 
-**Gate G1:** all six classes ≥ 100 images, licenses recorded, kappa ≥ 0.70.
+**Gate G1:** all six classes ≥ 100 images, licenses recorded, intra-rater
+agreement ≥ 0.70 (inter-rater deferred).
 
 ## Milestone 2 — Baseline and model (Planned)
 
@@ -126,7 +127,7 @@ cross-validation.
 | 0.2 | M0 | Notebook pipeline | Done | 25-cell notebook, valid nbformat |
 | 0.3 | M0 | Planning docs | Done | `docs/` index and 12 documents |
 | 0.4 | M0 | Local smoke test | Done | Executed snapshot, 0 cell errors |
-| 1.1 | M1 | Source and license audit | Planned | **Next:** build source list |
+| 1.1 | M1 | Source and license audit | **In progress** | 7 sources: 3 approved, 4 limited; Riq'ah gap; sample checks pending |
 | 1.2 | M1 | Image collection | Planned | Needs 1.1 |
 | 1.3 | M1 | Pilot labeling and kappa | Planned | Needs 1.2 |
 | 1.4 | M1 | Dedupe and group split | Planned | Needs 1.3 |
@@ -151,8 +152,10 @@ cross-validation.
 
 ## Current next action
 
-Start **1.1 Source and license audit**. The notebook and docs are ready; the
-blocker is the dataset.
+Finish **1.1** by verifying one accessible sample image each from LOC, Gallica,
+QDL, and IA, and by confirming Riq'ah/Diwani coverage on at least two sources.
+Then start **1.2 Image collection**. The blocker remains the dataset, not the
+tooling.
 
 ## Change control
 
