@@ -14,7 +14,7 @@
 | **Kontemporer** | Contemporary art (period/style), not a script style |
 | **Dekorasi** | Decorative art (function), not a script style |
 | **Macro-F1** | F1 averaged per class with equal weight; the primary metric |
-| **Cohen's kappa** | Agreement between annotators, corrected for chance |
+| **Cohen's kappa** | Agreement corrected for chance; inter-rater (between annotators) or intra-rater (same annotator, two passes) |
 | **Transfer learning** | Reusing an ImageNet-pretrained backbone for a new task |
 | **Group split** | Splitting by artwork/source so variants do not leak across sets |
 | **Leakage** | Test information influencing training or model selection |

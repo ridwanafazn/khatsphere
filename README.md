@@ -139,7 +139,8 @@ Archive. Prefer public domain / CC0; record the license and source for every
 image.
 
 **Audit first pass:** Met, Wikimedia, and Leiden are approved; LOC, Gallica, QDL,
-and Internet Archive are limited. Riq'ah is the main coverage gap. See
+and Internet Archive are limited. Commons category counts are inconsistent;
+Riq'ah and Diwani need manual coverage review. See
 [`docs/plans/1.1-source-audit.md`](docs/plans/1.1-source-audit.md).
 
 ## Outputs

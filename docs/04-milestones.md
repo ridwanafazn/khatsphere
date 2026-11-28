@@ -58,7 +58,7 @@ group-aware split.
 
 | Phase | Deliverable | Acceptance criteria | Status |
 | --- | --- | --- | --- |
-| **1.1** Source and license audit | Source list with license terms, expected counts, and access method | 7 sources audited: 3 approved, 4 limited; Riq'ah coverage flagged; sample checks pending | **In progress** |
+| **1.1** Source and license audit | Source list with license terms, expected counts, and access method | 7 sources audited: 3 approved, 4 limited; Riq'ah/Diwani coverage flagged; sample checks pending | **In progress** |
 | **1.2** Image collection | Raw images in `data/raw/<class>/` | ≥ 100 images/class for the pilot; 300/class target | Planned |
 | **1.3** Pilot labeling and agreement | 120-image pilot, two passes by the same annotator ≥ 48h apart, rubric v1 | Intra-rater Cohen's kappa ≥ 0.70; inter-rater deferred | Planned |
 | **1.4** Dedupe and group split | pHash pass, manual review, `splits.csv` | No near-duplicate across splits; groups recorded | Planned |

@@ -63,7 +63,7 @@ slips.
 | Dependency | Blocks | Mitigation |
 | --- | --- | --- |
 | Source licenses | 1.2 collection | Prefer PD/CC0; exclude unclear licenses |
-| Label rubric | 1.3 kappa | Pilot + two annotators + refinement |
+| Label rubric | 1.3 agreement | Pilot + self double-pass + refinement; inter-rater later |
 | Dataset size | 2.x training | Start with 100/class pilot; expand to 300/class |
 | Compute | 2.2–2.3 training | Colab GPU; CPU for smoke tests |
 | Model artifact | 4.x API | Publish `.keras` + `class_names.json` |

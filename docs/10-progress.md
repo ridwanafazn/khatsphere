@@ -31,14 +31,14 @@
 
 | ID | Phase | Evidence |
 | --- | --- | --- |
-| 1.1 | Source and license audit | 7 sources audited: 3 approved (Met, Wikimedia, Leiden), 4 limited (LOC, Gallica, QDL, IA). Riq'ah coverage gap. Sample access checks pending. |
+| 1.1 | Source and license audit | 7 sources audited: 3 approved (Met, Wikimedia, Leiden), 4 limited (LOC, Gallica, QDL, IA). Riq'ah/Diwani coverage needs manual review. Sample access checks pending. |
 
 ### Source audit first pass
 
 | Source | Status | Main finding |
 | --- | --- | --- |
 | Met Museum Open Access | Approved | CC0; old search API retired (410), use v1.1; 121 "Islamic calligraphy" hits |
-| Wikimedia Commons | Approved | Per-file free license; file hits: Naskh 3,285, Kufic 1,626, Farisi 869, Thuluth 710, Diwani 222, **Riq'ah 2** |
+| Wikimedia Commons | Approved | Per-file free license; search counts are unreliable: `Category:Riq'a style` has 370 files, while `Category:Diwani style` has 27. Manual review required. |
 | Leiden University Libraries | Approved | CC-BY for non-copyrighted images; strong manuscript collection |
 | Library of Congress | Limited | Per-item rights; JSON API 403; 10 requests/min |
 | Gallica BnF | Limited | Mostly public domain; commercial reuse may require a fee; per-item check |
@@ -103,8 +103,8 @@ complete; sample image verification and Riq'ah/Diwani coverage review remain.
 | Blocker | Impact | Next step |
 | --- | --- | --- |
 | No real dataset | Cannot train or report real metrics | Finish 1.1, then start 1.2 |
-| Riq'ah coverage | Only 2 Wikimedia file hits; class may be too small | Search manuscript collections; consider an extra source or defer/merge Riq'ah |
-| Diwani coverage | Only 222 Wikimedia file hits | Prioritise Diwani in museum searches |
+| Riq'ah coverage | Search hits are 2–5, but the Commons category has 370 files | Manually verify ≥ 100 viable Riq'ah images |
+| Diwani coverage | 222 search hits vs 27 category files; highest uncertainty | Confirm ≥ 100 viable images; add a source if needed |
 | Sample access unverified | LOC/Gallica/QDL/IA may block automated access | Verify one sample image per source |
 | License review | Cannot publish restricted images | Prefer PD/CC0; record per-image license |
 | Label agreement | Self double-pass is intra-rater, not inter-rater | Run two passes ≥ 48h apart; add a second annotator for 20% later |
