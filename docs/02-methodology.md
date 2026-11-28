@@ -41,6 +41,20 @@ Hypotheses are reported whether supported or not.
 > popular taxonomy that also includes Kufic, Diwani, Farisi, and Maghribi. It is a
 > project taxonomy, not a canonical or exhaustive list.
 
+### Sampling unit
+
+One image = one artwork, manuscript page, calligraphic panel, or architectural
+inscription. The label is the **dominant khat style** of that artwork.
+
+We do **not** enumerate the 28 Arabic letters or their positional forms
+(isolated, initial, medial, final). That is a glyph-level task and a v0.2
+extension (ADR-014). Diversity is tracked across source, artwork type,
+composition, period/region, and image quality instead.
+
+**What we do not collect for v0.1:** letter grids, isolated glyphs without an
+artwork context, multi-style images with no dominant script, and modern art
+(ADR-011).
+
 ### Labeling rules
 
 1. Label the **dominant script style**, not the format or decoration.

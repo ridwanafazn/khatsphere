@@ -18,6 +18,11 @@
 
 Pilot total: 700 images. Stable total: 2,100 images.
 
+**1.2 collection result:** 674 candidates from Wikimedia Commons. Six classes
+reached 100+; Riq'ah has 71 (ADR-015). Riq'ah is the only class below target and
+needs a supplement before the final model. The 329 MB image pool is local and
+gitignored; curation/labeling happens in 1.3.
+
 ## Sources
 
 | Source | Expected license | Use |
@@ -39,14 +44,36 @@ QDL, and Internet Archive are limited. See
 [`plans/1.1-source-audit.md`](plans/1.1-source-audit.md). Modern art is excluded
 from v0.1; the dataset uses historical manuscripts and calligraphy objects.
 
+## Sampling unit and diversity
+
+One image = one artwork, manuscript page, panel, or inscription. The label is the
+dominant khat style. We do **not** collect a 28-letter × positional-form grid;
+that is a glyph-level task (ADR-014).
+
+Track these dimensions while collecting:
+
+| Dimension | Values |
+| --- | --- |
+| `artwork_type` | manuscript_page, calligraphic_panel, architectural_inscription, object, other |
+| `composition` | dense_text, single_word, cartouche, illuminated_page, other |
+| `period` / `region` | free text when metadata is available |
+| Source | Commons, Met, Leiden, LOC, Gallica, QDL, IA |
+| Quality | sharp, well-lit, ≥ 512 px shortest side |
+
+1.2 collects a **candidate pool**. 1.3 curates and labels the pilot; candidates
+are not final training data.
+
 ## Manifest
 
 `metadata.csv`:
 
 ```csv
-file_name,style,source_url,source_name,author,license,date_accessed,notes
-naskh_0001.jpg,naskh,https://example.org/item/123,Met Museum,Unknown,CC0,2026-12-01,manuscript page
+file_name,style,source_url,source_name,author,license,date_accessed,group_id,confidence,notes,artwork_type,composition,period,region,sha256,phash,width,height,license_name
+naskh_0001.jpg,naskh,https://example.org/item/123,Met Museum,Unknown,CC0-1.0,2026-12-01,commons:123,probable,manuscript page,manuscript_page,dense_text,,,,,,,
 ```
+
+The first ten fields are required. The rest are optional but recommended for
+curation and deduplication.
 
 `license` is an SPDX identifier (`CC0-1.0`, `CC-BY-4.0`, `PDM-1.0`, ...),
 `permission`, or `unknown`. `unknown` images are excluded from publication.
@@ -135,7 +162,7 @@ assignment.
 
 | Gate | Criterion |
 | --- | --- |
-| Counts | ≥ 100/class for pilot (700 total); 300/class target (2,100 total) |
+| Counts | ≥ 100/class for pilot (700 total); 300/class target (2,100 total). Riq'ah pilot exception: 71 (ADR-015) |
 | Licenses | Every image has a source and license |
 | Labels | Intra-rater κ ≥ 0.70 on the pilot; inter-rater deferred |
 | Duplicates | No near-duplicate crosses splits |

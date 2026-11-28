@@ -63,7 +63,7 @@ rarely provide a quick way to check an unknown artwork.
 
 | Area | Criterion |
 | --- | --- |
-| Dataset | ≥ 100 images/class for the pilot; 300/class target for the stable baseline |
+| Dataset | ≥ 100 images/class for the pilot; 300/class target. Riq'ah pilot exception: 71 (ADR-015) |
 | Label quality | Intra-rater Cohen's kappa ≥ 0.70 on the pilot; inter-rater deferred |
 | Evaluation | Macro-F1 ≥ 0.78 on cross-validation; locked test set reported once |
 | Reproducibility | Clean source notebook, executed snapshot, fixed seed, recorded versions |

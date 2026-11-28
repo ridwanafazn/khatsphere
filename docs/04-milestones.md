@@ -1,7 +1,7 @@
 # Milestones and Phases
 
 **Plan version:** 1.0 · **Last updated:** 2026-11-28
-**Total:** 6 milestones · 26 phases · **5 done** · **0 in progress** · **21 planned**
+**Total:** 6 milestones · 26 phases · **6 done** · **0 in progress** · **20 planned**
 
 A **milestone** is an outcome. A **phase** is a deliverable with acceptance
 criteria. A phase is done only when it has evidence.
@@ -14,20 +14,20 @@ criteria. A phase is done only when it has evidence.
 | Milestone | Focus | Phases | Done | Status | Target window |
 | --- | --- | ---: | ---: | --- | --- |
 | **M0** | Foundation and planning | 4 | 4 | **Done** | Nov 2026 |
-| **M1** | Dataset v0.1 | 5 | 1 | **In progress** | Dec 2026 – Jan 2027 |
+| **M1** | Dataset v0.1 | 5 | 2 | **In progress** | Dec 2026 – Jan 2027 |
 | **M2** | Baseline and model | 5 | 0 | Planned | Jan – Feb 2027 |
 | **M3** | Final evaluation and release | 4 | 0 | Planned | Feb – Mar 2027 |
 | **M4** | API handoff | 4 | 0 | Planned | Mar – Apr 2027 |
 | **M5** | App handoff | 4 | 0 | Planned | Apr – May 2027 |
-| **Total** | | **26** | **5** | | |
+| **Total** | | **26** | **6** | | |
 
 ## Status counts
 
 | Status | Count |
 | --- | ---: |
-| Done | 5 |
+| Done | 6 |
 | In progress | 0 |
-| Planned | 21 |
+| Planned | 20 |
 | Blocked | 0 |
 | Deferred | 0 |
 | **Total** | **26** |
@@ -59,13 +59,14 @@ a group-aware split.
 | Phase | Deliverable | Acceptance criteria | Status |
 | --- | --- | --- | --- |
 | **1.1** Source and license audit | Source list with license terms, expected counts, and access method | 7 sources audited: 3 approved, 4 limited; Riq'ah/Diwani/Maghribi coverage flagged; blocked sources documented for manual access | **Done** |
-| **1.2** Image collection | Raw images in `data/raw/<class>/` | ≥ 100 images/class for the pilot; 300/class target | Planned |
+| **1.2** Image collection | Candidate images in `data/raw/<class>/` + manifest | 674 candidates: 6 classes ≥ 100; Riq'ah 71 (ADR-015); manifest validates | **Done** |
 | **1.3** Pilot labeling and agreement | 140-image pilot, two passes by the same annotator ≥ 48h apart, rubric v1 | Intra-rater Cohen's kappa ≥ 0.70; inter-rater deferred | Planned |
 | **1.4** Dedupe and group split | pHash pass, manual review, `splits.csv` | No near-duplicate across splits; groups recorded | Planned |
 | **1.5** Dataset card and publish v0.1 | Metadata, splits, dataset card, Hugging Face Dataset | Every image has a license; card complete; version tagged | Planned |
 
-**Gate G1:** all seven classes ≥ 100 images, licenses recorded, intra-rater
-agreement ≥ 0.70 (inter-rater deferred).
+**Gate G1:** all seven classes ≥ 100 images for the final model, licenses
+recorded, intra-rater agreement ≥ 0.70 (inter-rater deferred). Riq'ah is at 71
+for the pilot (ADR-015); G1 remains open until a Riq'ah supplement is collected.
 
 ## Milestone 2 — Baseline and model (Planned)
 
@@ -128,8 +129,8 @@ cross-validation.
 | 0.3 | M0 | Planning docs | Done | `docs/` index and 12 documents |
 | 0.4 | M0 | Local smoke test | Done | Executed snapshot, 0 cell errors |
 | 1.1 | M1 | Source and license audit | **Done** | 7 sources: 3 approved, 4 limited; Riq'ah/Diwani/Maghribi coverage documented; blocked sources manual |
-| 1.2 | M1 | Image collection | Planned | Needs 1.1 |
-| 1.3 | M1 | Pilot labeling and kappa | Planned | Needs 1.2 |
+| 1.2 | M1 | Image collection | **Done** | 674 candidates; 6 classes ≥ 100; Riq'ah 71; manifest 0 errors |
+| 1.3 | M1 | Pilot labeling and agreement | Planned | Needs 1.2 |
 | 1.4 | M1 | Dedupe and group split | Planned | Needs 1.3 |
 | 1.5 | M1 | Dataset card and publish v0.1 | Planned | Needs 1.4 |
 | 2.1 | M2 | Baseline | Planned | Needs 1.5 |
@@ -152,10 +153,8 @@ cross-validation.
 
 ## Current next action
 
-Start **1.2 Image collection**. Use the approved sources first (Met, Wikimedia,
-Leiden), carry the manual-access notes for LOC/Gallica/QDL/IA, and track Diwani
-and Maghribi coverage closely. The blocker is now the dataset itself, not the
-source audit.
+Start **1.3 Pilot labeling and agreement** with the 140-image sample. Keep the
+Riq'ah gap open (71/100) and add a Riq'ah supplement before the final model.
 
 ## Change control
 

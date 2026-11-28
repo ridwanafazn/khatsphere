@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -31,14 +32,10 @@ REQUIRED_COLUMNS = (
     "confidence",
     "notes",
 )
-ALLOWED_LICENSES = {
-    "CC0-1.0",
-    "PDM-1.0",
-    "CC-BY-4.0",
-    "CC-BY-SA-4.0",
-    "permission",
-    "unknown",
-}
+def is_allowed_license(value: str) -> bool:
+    if value in {"permission", "unknown", "CC0-1.0", "PDM-1.0", "other-free"}:
+        return True
+    return bool(re.fullmatch(r"CC-BY(-SA)?-\d\.\d", value))
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 PILOT_MINIMUM = 100
 
@@ -112,7 +109,7 @@ def main() -> int:
 
         if not license_name:
             errors.append(f"Row {index}: missing license")
-        elif license_name not in ALLOWED_LICENSES:
+        elif not is_allowed_license(license_name):
             warnings.append(f"Row {index}: non-standard license '{license_name}'")
         elif license_name == "unknown":
             warnings.append(f"Row {index}: unknown license; exclude from publication")

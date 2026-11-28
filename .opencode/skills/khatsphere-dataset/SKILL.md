@@ -42,7 +42,10 @@ manifests, deduplication, or splits for Khatsphere.
 ### B. Collection (phase 1.2)
 
 1. Create `data/raw/<slug>/`.
-2. Download the highest available resolution.
+2. For Wikimedia Commons candidates, run
+   `scripts/collect_commons.py --per-class 100` (it records license, author,
+   source, hashes, and rejects unclear licenses).
+3. Otherwise, download the highest available resolution.
 3. Strip personal EXIF metadata.
 4. Name files `<slug>_<source>_<zero-padded-id>.<ext>`.
 5. Add a row to `data/metadata.csv` for every image.

@@ -20,6 +20,9 @@ not just point estimates.
 
 ## Protocol
 
+**Evaluation unit:** one artwork/page. We do not evaluate isolated letters or
+positional forms in v0.1 (ADR-014).
+
 ### 1. Baseline
 
 - Majority-class classifier.

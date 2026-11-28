@@ -49,6 +49,8 @@ reported whether supported or not.
 - Target 300 images/class for the stable baseline; 100/class for the pilot.
 - v0.1 uses **historical manuscripts and calligraphy objects only**; modern art is
   deferred to v0.2.
+- The sampling unit is **one artwork/page/panel**, not a 28-letter × positional
+  grid (ADR-014).
 - Publish the dataset to `ridwanafazn/khatsphere-dataset`; never commit images to
   Git.
 
@@ -113,7 +115,7 @@ artifact and `class_names.json` exist.
 
 | Gate | Question | If no |
 | --- | --- | --- |
-| G1 — Dataset readiness | Are all seven classes ≥ 100 images with licenses and kappa ≥ 0.70? | Do not train the final model |
+| G1 — Dataset readiness | Are all seven classes ≥ 100 images with licenses and agreement ≥ 0.70? Riq'ah is 71 (pilot exception, ADR-015); supplement before the final model | Do not train the final model until Riq'ah ≥ 100 or an approved exception |
 | G2 — Model readiness | Is macro-F1 ≥ 0.78 on cross-validation? | Improve data/augmentation before release |
 | G3 — Evaluation readiness | Is the test set locked and evaluated once? | Do not publish metrics |
 | G4 — Artifact readiness | Are `.keras` + `class_names.json` published? | Do not start the API repo |

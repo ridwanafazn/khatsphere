@@ -7,12 +7,12 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-3.x-D00000?logo=keras&logoColor=white)](https://keras.io/)
 
-> **Status: Milestone 1 in progress — 1.1 source audit complete; 1.2 collection is next.**
+> **Status: Milestone 1 in progress — 1.2 collection complete with a Riq'ah gap (71/100); 1.3 is next.**
 > The execution layer is **notebooks**; the planning layer is **docs**. There is
 > no API, no mobile app, and no trained model yet. Every metric in the notebook is
 > a placeholder until the dataset is collected.
 
-> **Plan:** 6 milestones · 26 phases · **5 done · 0 in progress**. See
+> **Plan:** 6 milestones · 26 phases · **6 done · 0 in progress**. See
 > [`docs/04-milestones.md`](docs/04-milestones.md) and
 > [`docs/10-progress.md`](docs/10-progress.md).
 
@@ -64,6 +64,7 @@ layer.
 | [Progress](docs/10-progress.md) | Current status and evidence |
 | [Glossary](docs/11-glossary.md) | Terms and definitions |
 | [Phase 1.1 plan](docs/plans/1.1-source-audit.md) | Source and license audit checklist |
+| [Phase 1.2 plan](docs/plans/1.2-collection.md) | Whole-artwork collection and candidate curation |
 | [Dataset skill](.opencode/skills/khatsphere-dataset/SKILL.md) | Agent workflow for dataset work |
 
 ## Open in Colab
@@ -139,6 +140,10 @@ The dataset is **not** committed to Git. Keep it in Google Drive, a local folder
 or a Hugging Face Dataset. The notebook counts only `.jpg`, `.jpeg`, `.png`, and
 `.webp` files.
 
+**Sampling unit:** one image = one artwork/page/panel. We do **not** enumerate
+the 28 Arabic letters or their positional forms; that is a glyph-level task and a
+v0.2 extension (ADR-014).
+
 Planned sources: Wikimedia Commons, Met Museum Open Access, Library of Congress,
 Gallica BnF, Qatar Digital Library, Leiden University Libraries, and Internet
 Archive. Prefer public domain / CC0; record the license and source for every
@@ -148,6 +153,10 @@ image.
 and Internet Archive are limited. Commons category counts are inconsistent;
 Riq'ah, Diwani, and Maghribi need manual coverage review. See
 [`docs/plans/1.1-source-audit.md`](docs/plans/1.1-source-audit.md).
+
+**Pilot collection:** 674 Wikimedia Commons candidates. Six classes reached
+100+; Riq'ah has 71 (documented in ADR-015). The manifest has 0 errors; images
+are gitignored. See [`docs/plans/1.2-collection.md`](docs/plans/1.2-collection.md).
 
 ## Outputs
 

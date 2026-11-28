@@ -19,7 +19,7 @@
 | R10 | Solo maintainer availability | 3 | 4 | 12 | Small phases; weekly review; buffer in schedule | Two weeks without progress |
 | R11 | Artifact drift (metrics/model mismatch) | 2 | 4 | 8 | Version artifacts; link metrics to the exact file; model card | Metrics differ from the model card |
 | R12 | Privacy/security in the future API | 2 | 4 | 8 | No image persistence; size limits; HTTPS; rate limiting | API handles user images |
-| R13 | Riq'ah, Diwani, or Maghribi class has insufficient images | 3 | 4 | 12 | Manual review; add a source if < 100 viable; consider merging or deferring a class | Fewer than 50 viable images for a class |
+| R13 | Riq'ah, Diwani, or Maghribi class has insufficient images | 3 | 4 | 12 | **Triggered for Riq'ah (71/100)**; add a manuscript source before the final model; class weights for the pilot | Fewer than 100 viable images for a class |
 
 ## Top five
 

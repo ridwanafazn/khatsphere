@@ -1,7 +1,7 @@
 # Progress
 
 **Snapshot:** 2026-11-28
-**Overall:** Milestone 0 complete · Milestone 1 in progress · 5 of 26 phases done · 0 in progress
+**Overall:** Milestone 0 complete · Milestone 1 in progress · 6 of 26 phases done · 0 in progress
 
 > Phase count is not effort. Milestone 1 (dataset) is the largest part of the
 > work and has only five phases.
@@ -11,12 +11,12 @@
 | Milestone | Phases | Done | Status |
 | --- | ---: | ---: | --- |
 | M0 — Foundation and planning | 4 | 4 | **Done** |
-| M1 — Dataset v0.1 | 5 | 1 | **In progress** |
+| M1 — Dataset v0.1 | 5 | 2 | **In progress** |
 | M2 — Baseline and model | 5 | 0 | Planned |
 | M3 — Final evaluation and release | 4 | 0 | Planned |
 | M4 — API handoff | 4 | 0 | Planned |
 | M5 — App handoff | 4 | 0 | Planned |
-| **Total** | **26** | **5** | |
+| **Total** | **26** | **6** | |
 
 ## Completed phases
 
@@ -27,6 +27,31 @@
 | 0.3 | Planning docs | `docs/` index + brief, strategy, methodology, architecture, milestones, roadmap, dataset/eval plans, risks, decisions, progress, glossary, phase 1.1 plan, CSV templates, dataset skill |
 | 0.4 | Local smoke test | Executed snapshot, 15/15 code cells, 0 errors, 7-class artifacts, TFLite verified |
 | 1.1 | Source and license audit | 7 sources: 3 approved (Met, Wikimedia, Leiden), 4 limited (LOC, Gallica, QDL, IA); coverage and access documented |
+| 1.2 | Image collection | 674 Commons candidates; 6 classes ≥ 100; Riq'ah 71 (ADR-015); manifest 0 errors |
+
+## Collection result (1.2)
+
+| Class | Candidates |
+| --- | ---: |
+| naskh | 103 |
+| thuluth | 100 |
+| diwani | 100 |
+| kufic | 100 |
+| riqah | **71** |
+| farisi | 100 |
+| maghribi | 100 |
+| **Total** | **674** |
+
+- Source: Wikimedia Commons (all 674).
+- Licenses: PDM 346, CC-BY-SA 4.0 135, CC-BY-SA 3.0 118, CC0 40, CC-BY 2.0
+  14, CC-BY 4.0 11, others 10. No `unknown`.
+- Artwork types: manuscript 158, panel 47, architectural 44, object 7, other 418
+  (curation in 1.3).
+- Validator: **0 errors**, 1 warning (Riq'ah 71 < 100).
+- Local size: 329 MB; images are gitignored.
+
+Riq'ah gap: the Commons category is dominated by images < 512 px or SVG/PDF
+letter charts; 71 full-artwork candidates is the eligible pool. See ADR-015.
 
 ## Source audit result (1.1)
 
@@ -99,28 +124,28 @@ Completed before starting phase 1.1:
 
 ## Current work
 
-**1.1 Source and license audit is done.** The next phase is **1.2 Image
-collection**, starting with the approved sources (Met, Wikimedia, Leiden).
+**1.2 Image collection is done.** The next phase is **1.3 Pilot labeling and
+agreement** on a 140-image sample (20 per class).
 
 ## Blockers
 
 | Blocker | Impact | Next step |
 | --- | --- | --- |
-| No real dataset | Cannot train or report real metrics | Start 1.2 collection |
-| Diwani coverage | 27 Commons category files; highest uncertainty | Confirm ≥ 100 viable images; add a source if needed |
-| Maghribi coverage | 142 Commons category files; pilot feasible, stable 300 may need more | Track during 1.2; add a manuscript source if needed |
-| Riq'ah coverage | 370 Commons category files; search counts are unreliable | Manually verify ≥ 100 viable images |
-| Sample access | LOC/Gallica/QDL/IA may block automated access | Use manual/browser access in 1.2 |
-| License review | Cannot publish restricted images | Prefer PD/CC0; record per-image license |
+| Riq'ah coverage | 71/100 candidates; Commons eligible pool exhausted | Add a targeted manuscript source before the final model (G1 open) |
+| Class imbalance | Riq'ah is underrepresented | Use class weights; macro-F1 primary |
+| Artwork type "other" | 418 candidates need curation | Review in 1.3; remove non-calligraphy |
+| Sample access | LOC/Gallica/QDL/IA were not used yet | Manual/browser collection if needed |
+| License review | Mixed free licenses; no `unknown` | Keep the per-image manifest; publish attribution |
 | Label agreement | Self double-pass is intra-rater, not inter-rater | Run two passes ≥ 48h apart; add a second annotator for 20% later |
 | Label rubric not piloted | Agreement unknown | Run the 140-image pilot in 1.3 |
 
 ## Next actions
 
-1. **1.2** Collect at least 100 images per class (700 total) for the pilot.
-2. **1.2** Track Diwani and Maghribi coverage; add a source if either falls
-   below 100 viable images.
-3. **1.3** Annotate 140 images twice (≥ 48h apart) and compute intra-rater kappa.
+1. **1.3** Select 20 images/class (140) from the 674 candidates and annotate
+   them twice (≥ 48h apart); compute intra-rater kappa.
+2. **1.3** Curate the 418 "other" artwork-type candidates; remove
+   non-calligraphy before training.
+3. **Before M2** Add a Riq'ah supplement to close the 71/100 gap (G1 open).
 
 ## Changelog
 
@@ -135,6 +160,7 @@ collection**, starting with the approved sources (Met, Wikimedia, Leiden).
 | 2026-11-28 | Locked v0.1 decisions: HF namespace, CSV annotation, international sources, modern art excluded, self double-pass (intra-rater) |
 | 2026-11-28 | Phase 1.1 done; adopted 7 classes including Maghribi (ADR-013) |
 | 2026-11-28 | 7-class smoke test: 140 synthetic images, 0 errors, TFLite output `[1,7]` |
+| 2026-11-28 | Phase 1.2 done: 674 Commons candidates; 6 classes ≥ 100; Riq'ah 71 (ADR-015) |
 
 ## Update protocol
 

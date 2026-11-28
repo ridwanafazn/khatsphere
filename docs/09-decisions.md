@@ -188,6 +188,44 @@ coverage is a risk for the stable target. The popular seven-style list is a
 pragmatic taxonomy, not the classical six pens; the methodology must state that
 distinction.
 
+## ADR-014 — Whole-image style classification, not letter/position enumeration
+
+**Status:** Accepted (2026-11-28)
+
+**Context:** Arabic has **28 letters**, not 26. Most letters have up to four
+positional forms (isolated, initial, medial, final), but not every letter has
+every form; non-connectors have only isolated/final forms, and ligatures
+(lam-alif), harakat, and stylistic variants add more cases. A letter-level
+dataset (28 letters × positions × 7 styles) would exceed 700 combinations,
+require segmentation and position labels, and change the task from artwork-level
+style classification to glyph-level style recognition.
+
+**Decision:** v0.1 samples **whole artworks, manuscript pages, panels, and
+inscriptions**. The label is the dominant khat style. We do **not** enumerate
+letters or positional forms. We track diversity across source, artwork type, and
+composition instead.
+
+**Consequences:** The dataset is aligned with the product and feasible for a
+pilot. We cannot claim glyph-level robustness. A letter-level or multi-task
+dataset (style + letter + position) is a v0.2 research extension.
+
+## ADR-015 — Accept Riq'ah 71/100 for the pilot
+
+**Status:** Accepted (2026-11-28)
+
+**Context:** The Commons collector exhausted the eligible full-artwork pool for
+Riq'ah. The `Category:Riq'a style` set is dominated by images smaller than 512 px
+or by SVG/PDF letter charts; manuscript subcategories added the rest. Final
+count: **71 Riq'ah candidates**. The other six classes reached 100+.
+
+**Decision:** Accept 71 Riq'ah candidates for the pilot. Use class weights and
+macro-F1. Document the gap in the dataset card. Add a targeted Riq'ah supplement
+before the final model or in v0.2; do not lower the target for the other classes.
+
+**Consequences:** Riq'ah is underrepresented; the pilot is still usable for
+pipeline validation and 20-image annotation. Gate G1 (100/class) remains open for
+Riq'ah until the supplement is collected.
+
 ## Decision log
 
 | ADR | Decision | Status | Date |
@@ -205,6 +243,8 @@ distinction.
 | 011 | v0.1 uses historical manuscripts only | Accepted | 2026-11-28 |
 | 012 | Self double-pass is intra-rater agreement | Accepted | 2026-11-28 |
 | 013 | Seven classes including Maghribi | Accepted | 2026-11-28 |
+| 014 | Whole-image classification, no letter/position enumeration | Accepted | 2026-11-28 |
+| 015 | Accept Riq'ah 71/100 for the pilot | Accepted | 2026-11-28 |
 
 ## Related documents
 
