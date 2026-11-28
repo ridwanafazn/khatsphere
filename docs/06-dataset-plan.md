@@ -18,10 +18,11 @@
 
 Pilot total: 700 images. Stable total: 2,100 images.
 
-**1.2 collection result:** 674 candidates from Wikimedia Commons. Six classes
-reached 100+; Riq'ah has 71 (ADR-015). Riq'ah is the only class below target and
-needs a supplement before the final model. The 329 MB image pool is local and
-gitignored; curation/labeling happens in 1.3.
+**1.2 collection result:** 703 candidates: 603 from Wikimedia Commons + 100
+Riq'ah pages from the BYU manuscript `sharhsadralshari00ubai` (1713). All seven
+classes have ≥ 100. The BYU item has no explicit IA license; it is marked
+`PDM-1.0` by age and must be verified before public redistribution. The 344 MB
+image pool is local and gitignored; curation/labeling happens in 1.3.
 
 ## Sources
 
@@ -162,7 +163,7 @@ assignment.
 
 | Gate | Criterion |
 | --- | --- |
-| Counts | ≥ 100/class for pilot (700 total); 300/class target (2,100 total). Riq'ah pilot exception: 71 (ADR-015) |
+| Counts | ≥ 100/class for pilot (703 collected); 300/class target (2,100 total) |
 | Licenses | Every image has a source and license |
 | Labels | Intra-rater κ ≥ 0.70 on the pilot; inter-rater deferred |
 | Duplicates | No near-duplicate crosses splits |

@@ -19,7 +19,7 @@
 | R10 | Solo maintainer availability | 3 | 4 | 12 | Small phases; weekly review; buffer in schedule | Two weeks without progress |
 | R11 | Artifact drift (metrics/model mismatch) | 2 | 4 | 8 | Version artifacts; link metrics to the exact file; model card | Metrics differ from the model card |
 | R12 | Privacy/security in the future API | 2 | 4 | 8 | No image persistence; size limits; HTTPS; rate limiting | API handles user images |
-| R13 | Riq'ah, Diwani, or Maghribi class has insufficient images | 3 | 4 | 12 | **Triggered for Riq'ah (71/100)**; add a manuscript source before the final model; class weights for the pilot | Fewer than 100 viable images for a class |
+| R13 | Riq'ah, Diwani, or Maghribi class has insufficient images | 3 | 4 | 12 | **Mitigated via BYU 1713 Riq'ah manuscript (100 pages, ADR-017)**; verify license before release | Fewer than 100 viable images for a class |
 
 ## Top five
 
@@ -31,8 +31,9 @@
    publishable.
 4. **R4, R5, R6, R9, R10, R13** (12 each). Balance, domain shift, overfitting,
    scope creep, availability, and class coverage are the secondary cluster.
-   Riq'ah has 370 Commons category files; Maghribi has 142; Diwani has only 27
-   category files and is the most uncertain class.
+   Riq'ah is now 100 via the BYU manuscript; Maghribi is 100; Diwani reached 100
+   with the "Divani" spelling. The remaining class risk is label quality, not
+   count.
 
 ## Risk response rules
 

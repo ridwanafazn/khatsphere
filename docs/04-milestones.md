@@ -59,14 +59,15 @@ a group-aware split.
 | Phase | Deliverable | Acceptance criteria | Status |
 | --- | --- | --- | --- |
 | **1.1** Source and license audit | Source list with license terms, expected counts, and access method | 7 sources audited: 3 approved, 4 limited; Riq'ah/Diwani/Maghribi coverage flagged; blocked sources documented for manual access | **Done** |
-| **1.2** Image collection | Candidate images in `data/raw/<class>/` + manifest | 674 candidates: 6 classes ≥ 100; Riq'ah 71 (ADR-015); manifest validates | **Done** |
+| **1.2** Image collection | Candidate images in `data/raw/<class>/` + manifest | 703 candidates: all 7 classes ≥ 100; Riq'ah 100 from BYU 1713; manifest 0 errors/0 warnings | **Done** |
 | **1.3** Pilot labeling and agreement | 140-image pilot, two passes by the same annotator ≥ 48h apart, rubric v1 | Intra-rater Cohen's kappa ≥ 0.70; inter-rater deferred | Planned |
 | **1.4** Dedupe and group split | pHash pass, manual review, `splits.csv` | No near-duplicate across splits; groups recorded | Planned |
 | **1.5** Dataset card and publish v0.1 | Metadata, splits, dataset card, Hugging Face Dataset | Every image has a license; card complete; version tagged | Planned |
 
-**Gate G1:** all seven classes ≥ 100 images for the final model, licenses
-recorded, intra-rater agreement ≥ 0.70 (inter-rater deferred). Riq'ah is at 71
-for the pilot (ADR-015); G1 remains open until a Riq'ah supplement is collected.
+**Gate G1:** all seven classes ≥ 100 images, licenses recorded, intra-rater
+agreement ≥ 0.70 (inter-rater deferred). Dataset count is met (703 candidates;
+Riq'ah 100 from BYU 1713, ADR-017). Agreement is pending 1.3. The BYU license
+caveat must be verified before publication.
 
 ## Milestone 2 — Baseline and model (Planned)
 
@@ -129,7 +130,7 @@ cross-validation.
 | 0.3 | M0 | Planning docs | Done | `docs/` index and 12 documents |
 | 0.4 | M0 | Local smoke test | Done | Executed snapshot, 0 cell errors |
 | 1.1 | M1 | Source and license audit | **Done** | 7 sources: 3 approved, 4 limited; Riq'ah/Diwani/Maghribi coverage documented; blocked sources manual |
-| 1.2 | M1 | Image collection | **Done** | 674 candidates; 6 classes ≥ 100; Riq'ah 71; manifest 0 errors |
+| 1.2 | M1 | Image collection | **Done** | 703 candidates; all 7 classes ≥ 100; Riq'ah 100 BYU; manifest 0 errors/0 warnings |
 | 1.3 | M1 | Pilot labeling and agreement | Planned | Needs 1.2 |
 | 1.4 | M1 | Dedupe and group split | Planned | Needs 1.3 |
 | 1.5 | M1 | Dataset card and publish v0.1 | Planned | Needs 1.4 |
@@ -153,8 +154,8 @@ cross-validation.
 
 ## Current next action
 
-Start **1.3 Pilot labeling and agreement** with the 140-image sample. Keep the
-Riq'ah gap open (71/100) and add a Riq'ah supplement before the final model.
+Start **1.3 Pilot labeling and agreement** with the 140-image sample. Riq'ah is
+now 100 (BYU 1713); verify the BYU license caveat before any public release.
 
 ## Change control
 

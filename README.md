@@ -7,7 +7,7 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-3.x-D00000?logo=keras&logoColor=white)](https://keras.io/)
 
-> **Status: Milestone 1 in progress — 1.2 collection complete with a Riq'ah gap (71/100); 1.3 is next.**
+> **Status: Milestone 1 in progress — 1.2 complete: 703 candidates, all 7 classes ≥ 100; 1.3 is next.**
 > The execution layer is **notebooks**; the planning layer is **docs**. There is
 > no API, no mobile app, and no trained model yet. Every metric in the notebook is
 > a placeholder until the dataset is collected.
@@ -154,9 +154,11 @@ and Internet Archive are limited. Commons category counts are inconsistent;
 Riq'ah, Diwani, and Maghribi need manual coverage review. See
 [`docs/plans/1.1-source-audit.md`](docs/plans/1.1-source-audit.md).
 
-**Pilot collection:** 674 Wikimedia Commons candidates. Six classes reached
-100+; Riq'ah has 71 (documented in ADR-015). The manifest has 0 errors; images
-are gitignored. See [`docs/plans/1.2-collection.md`](docs/plans/1.2-collection.md).
+**Pilot collection:** 703 candidates — 603 Wikimedia Commons + 100 Riq'ah pages
+from the BYU manuscript `sharhsadralshari00ubai` (1713). All seven classes have
+≥ 100; the manifest has 0 errors and 0 warnings. The BYU item has no explicit IA
+license; it is marked `PDM-1.0` by age and must be verified before public
+redistribution. See [`docs/plans/1.2-collection.md`](docs/plans/1.2-collection.md).
 
 ## Outputs
 

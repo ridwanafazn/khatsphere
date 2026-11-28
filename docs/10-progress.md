@@ -27,7 +27,7 @@
 | 0.3 | Planning docs | `docs/` index + brief, strategy, methodology, architecture, milestones, roadmap, dataset/eval plans, risks, decisions, progress, glossary, phase 1.1 plan, CSV templates, dataset skill |
 | 0.4 | Local smoke test | Executed snapshot, 15/15 code cells, 0 errors, 7-class artifacts, TFLite verified |
 | 1.1 | Source and license audit | 7 sources: 3 approved (Met, Wikimedia, Leiden), 4 limited (LOC, Gallica, QDL, IA); coverage and access documented |
-| 1.2 | Image collection | 674 Commons candidates; 6 classes ≥ 100; Riq'ah 71 (ADR-015); manifest 0 errors |
+| 1.2 | Image collection | 703 candidates; all 7 classes ≥ 100; Riq'ah 100 from BYU 1713; manifest 0 errors/0 warnings |
 
 ## Collection result (1.2)
 
@@ -37,21 +37,28 @@
 | thuluth | 100 |
 | diwani | 100 |
 | kufic | 100 |
-| riqah | **71** |
+| riqah | **100** |
 | farisi | 100 |
 | maghribi | 100 |
-| **Total** | **674** |
+| **Total** | **703** |
 
-- Source: Wikimedia Commons (all 674).
-- Licenses: PDM 346, CC-BY-SA 4.0 135, CC-BY-SA 3.0 118, CC0 40, CC-BY 2.0
-  14, CC-BY 4.0 11, others 10. No `unknown`.
-- Artwork types: manuscript 158, panel 47, architectural 44, object 7, other 418
+- Sources: 603 Wikimedia Commons + 100 Internet Archive / BYU (Riq'ah).
+- Licenses: PDM 388, CC-BY-SA 4.0 126, CC-BY-SA 3.0 118, CC0 38, CC-BY 2.0
+  12, CC-BY 4.0 11, others 10. No `unknown`.
+- Artwork types: manuscript 205, panel 47, architectural 44, object 7, other 400
   (curation in 1.3).
-- Validator: **0 errors**, 1 warning (Riq'ah 71 < 100).
-- Local size: 329 MB; images are gitignored.
+- Validator: **0 errors**, **0 warnings**.
+- Local size: 344 MB; images are gitignored.
 
-Riq'ah gap: the Commons category is dominated by images < 512 px or SVG/PDF
-letter charts; 71 full-artwork candidates is the eligible pool. See ADR-015.
+### Riq'ah correction
+
+The initial 71 Commons Riq'ah candidates were audited and found contaminated:
+W.657/W.577/W.661 are primarily **Naskh** (Riq'ah only in headings), and the rest
+included modern digital name calligraphy, a letter chart, and architecture
+photos. All 71 were excluded (backup in the local archive) and replaced with 100
+pages from the BYU Riq'ah manuscript `sharhsadralshari00ubai` (1713, 378 pages).
+See ADR-016 and ADR-017. The BYU item has no explicit license; `PDM-1.0` is
+assigned by age and must be verified before publication.
 
 ## Source audit result (1.1)
 
@@ -72,7 +79,7 @@ letter charts; 71 full-artwork candidates is the eligible pool. See ADR-015.
 | Library of Congress | Limited | Per-item rights; JSON API 403; 10 requests/min |
 | Gallica BnF | Limited | Mostly public domain; commercial reuse may require a fee; per-item check |
 | Qatar Digital Library | Limited | Mixed / Crown copyright; per-item check |
-| Internet Archive | Limited | Mixed; per-item rights |
+| Internet Archive | Limited (used) | BYU Riq'ah manuscript 1713; 100 pages; public domain by age; no explicit IA license; verify |
 
 ## Smoke test result
 
@@ -131,9 +138,8 @@ agreement** on a 140-image sample (20 per class).
 
 | Blocker | Impact | Next step |
 | --- | --- | --- |
-| Riq'ah coverage | 71/100 candidates; Commons eligible pool exhausted | Add a targeted manuscript source before the final model (G1 open) |
-| Class imbalance | Riq'ah is underrepresented | Use class weights; macro-F1 primary |
-| Artwork type "other" | 418 candidates need curation | Review in 1.3; remove non-calligraphy |
+| BYU license caveat | BYU item has no explicit IA license; PDM-1.0 by age | Verify with BYU before public redistribution |
+| Artwork type "other" | 400 candidates need curation | Review in 1.3; remove non-calligraphy |
 | Sample access | LOC/Gallica/QDL/IA were not used yet | Manual/browser collection if needed |
 | License review | Mixed free licenses; no `unknown` | Keep the per-image manifest; publish attribution |
 | Label agreement | Self double-pass is intra-rater, not inter-rater | Run two passes ≥ 48h apart; add a second annotator for 20% later |
@@ -141,11 +147,12 @@ agreement** on a 140-image sample (20 per class).
 
 ## Next actions
 
-1. **1.3** Select 20 images/class (140) from the 674 candidates and annotate
+1. **1.3** Select 20 images/class (140) from the 703 candidates and annotate
    them twice (≥ 48h apart); compute intra-rater kappa.
-2. **1.3** Curate the 418 "other" artwork-type candidates; remove
+2. **1.3** Curate the 400 "other" artwork-type candidates; remove
    non-calligraphy before training.
-3. **Before M2** Add a Riq'ah supplement to close the 71/100 gap (G1 open).
+3. **Before release** Verify the BYU Riq'ah license and add attribution; keep
+   the local archive of the excluded Commons candidates for review.
 
 ## Changelog
 
@@ -160,7 +167,8 @@ agreement** on a 140-image sample (20 per class).
 | 2026-11-28 | Locked v0.1 decisions: HF namespace, CSV annotation, international sources, modern art excluded, self double-pass (intra-rater) |
 | 2026-11-28 | Phase 1.1 done; adopted 7 classes including Maghribi (ADR-013) |
 | 2026-11-28 | 7-class smoke test: 140 synthetic images, 0 errors, TFLite output `[1,7]` |
-| 2026-11-28 | Phase 1.2 done: 674 Commons candidates; 6 classes ≥ 100; Riq'ah 71 (ADR-015) |
+| 2026-11-28 | Phase 1.2 done: 703 candidates; all 7 classes ≥ 100; Riq'ah 100 from BYU 1713 (ADR-017) |
+| 2026-11-28 | Riq'ah audit: 71 Commons candidates excluded as Naskh/modern contamination (ADR-016) |
 
 ## Update protocol
 

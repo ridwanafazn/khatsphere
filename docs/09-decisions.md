@@ -211,7 +211,7 @@ dataset (style + letter + position) is a v0.2 research extension.
 
 ## ADR-015 — Accept Riq'ah 71/100 for the pilot
 
-**Status:** Accepted (2026-11-28)
+**Status:** Superseded by ADR-016 (2026-11-28)
 
 **Context:** The Commons collector exhausted the eligible full-artwork pool for
 Riq'ah. The `Category:Riq'a style` set is dominated by images smaller than 512 px
@@ -225,6 +225,44 @@ before the final model or in v0.2; do not lower the target for the other classes
 **Consequences:** Riq'ah is underrepresented; the pilot is still usable for
 pipeline validation and 20-image annotation. Gate G1 (100/class) remains open for
 Riq'ah until the supplement is collected.
+
+## ADR-016 — Commons Riq'ah category is contaminated
+
+**Status:** Accepted (2026-11-28)
+
+**Context:** The 71 "Riq'ah" candidates collected from Wikimedia Commons were
+audited against the Walters manuscript descriptions. W.657 and W.577 are written
+in **Naskh**; their titles/headings are in Riq'ah. W.661 is an Ottoman manuscript
+whose page-level script is not verified as Riq'ah. Of the 71 candidates, 56 are
+Walters manuscript pages (W.657/W.577 Naskh, W.661/other unverified), 9 are
+modern 800×800 digital name calligraphy, 1 is a letter chart, 2 are architecture
+photos, and 3 are other/uncertain. The Commons category
+`Riq'a style` is therefore not a reliable Riq'ah class source.
+
+**Decision:** Exclude all 71 Commons Riq'ah candidates from training. Keep them
+in the local archive for review. Do not use `Category:Riq'a style` as a Riq'ah
+source without page-level script verification.
+
+**Consequences:** ADR-015 is superseded. Riq'ah needs a dedicated manuscript
+source; the 7-class model cannot be trained from the Commons Riq'ah set.
+
+## ADR-017 — Use the BYU Riq'ah manuscript for the Riq'ah class
+
+**Status:** Accepted (2026-11-28)
+
+**Context:** Internet Archive item `sharhsadralshari00ubai` is a 378-page
+manuscript copied in 1713, described as written in Riq'ah, from Brigham Young
+University / Harold B. Lee Library. Page images are available at 1024 px. The IA
+item has no explicit license; the underlying manuscript is public domain by age.
+
+**Decision:** Use pages 10–109 (100 images) as the Riq'ah class. Mark them
+`license=PDM-1.0` with `license_name="Public domain by age (1713); no explicit IA
+license"`. Record the caveat in the manifest and dataset card. Verify with BYU
+before any redistribution.
+
+**Consequences:** Riq'ah reaches 100 clean manuscript pages. The dataset is 703
+candidates (603 Commons + 100 IA/BYU). The license determination is documented
+and must be re-checked before publication.
 
 ## Decision log
 
@@ -244,7 +282,9 @@ Riq'ah until the supplement is collected.
 | 012 | Self double-pass is intra-rater agreement | Accepted | 2026-11-28 |
 | 013 | Seven classes including Maghribi | Accepted | 2026-11-28 |
 | 014 | Whole-image classification, no letter/position enumeration | Accepted | 2026-11-28 |
-| 015 | Accept Riq'ah 71/100 for the pilot | Accepted | 2026-11-28 |
+| 015 | Accept Riq'ah 71/100 for the pilot | Superseded by ADR-016 | 2026-11-28 |
+| 016 | Commons Riq'ah category is contaminated | Accepted | 2026-11-28 |
+| 017 | Use the BYU Riq'ah manuscript for Riq'ah | Accepted | 2026-11-28 |
 
 ## Related documents
 
